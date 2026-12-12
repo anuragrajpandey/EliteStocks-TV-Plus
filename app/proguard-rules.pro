@@ -92,3 +92,8 @@
 -keepattributes SourceFile,LineNumberTable       # Better crash reports
 -renamesourcefileattribute SourceFile
 -keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations
+
+# TEMPORARY DIAGNOSTICS: readable crash stack traces. Remove once the crash is fixed.
+-dontobfuscate
+-dontoptimize
+-keepattributes SourceFile,LineNumberTable
