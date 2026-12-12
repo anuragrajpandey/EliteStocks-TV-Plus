@@ -82,6 +82,17 @@ jobs:
           if [ "${{ inputs.build_type }}" = "debug" ]; then TASK=":app:assembleDebug"; else TASK=":app:assembleRelease"; fi
           ./gradlew --console=plain --stacktrace "$TASK" 2>&1 | tee build.log
 
+      - name: Report build errors
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f build.log ]; then
+            { grep -nE "^e: |error:|FAILURE|What went wrong|Could not|Unresolved|Caused by|Execution failed" build.log | head -30; echo "---- tail ----"; tail -25 build.log; } > errors.txt || true
+            MSG=$(head -c 6500 errors.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=Gradle build errors::${MSG}"
+            cp errors.txt "$GITHUB_STEP_SUMMARY" || true
+          fi
+
       - name: Sign and verify APK
         shell: bash
         run: |
