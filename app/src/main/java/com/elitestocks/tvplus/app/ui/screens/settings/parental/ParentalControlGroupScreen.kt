@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.screens.settings.parental
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -16,8 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -134,7 +134,7 @@ fun ParentalControlGroupScreen(
                     modifier = Modifier.focusRequester(backButtonFocusRequester)
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = AppIcons.ArrowBack,
                         contentDescription = stringResource(R.string.parental_group_back)
                     )
                 }
@@ -320,7 +320,7 @@ private fun CategoryModeChip(
 ) {
     TvClickableSurface(
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (selected) Color(0xFF3E7BFA).copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant,
             focusedContainerColor = Color(0xFF3E7BFA).copy(alpha = 0.28f)

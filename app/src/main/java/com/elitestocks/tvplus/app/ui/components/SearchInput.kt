@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.components
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -15,9 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -258,7 +257,7 @@ fun SearchInput(
             }
 
             Icon(
-                imageVector = if (value.isBlank()) Icons.Default.Search else Icons.Default.Close,
+                imageVector = if (value.isBlank()) AppIcons.Search else AppIcons.Close,
                 contentDescription = null,
                 tint = if (value.isBlank()) {
                     if (isFocused) Primary else OnSurfaceDim

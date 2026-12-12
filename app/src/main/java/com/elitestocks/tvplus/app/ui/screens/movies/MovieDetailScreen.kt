@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.screens.movies
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import android.content.Intent
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -25,9 +27,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -499,7 +498,7 @@ private fun MovieDetailHeroText(
                 )
             ) {
                 Icon(
-                    imageVector = if (movie.isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                    imageVector = if (movie.isFavorite) AppIcons.Favorite else AppIcons.FavoriteBorder,
                     contentDescription = stringResource(
                         if (movie.isFavorite) R.string.favorites_remove else R.string.favorites_add
                     )

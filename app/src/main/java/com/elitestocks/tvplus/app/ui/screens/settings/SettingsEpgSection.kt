@@ -227,7 +227,7 @@ private fun PolicyChip(
     TvClickableSurface(
         onClick = onClick,
         modifier = Modifier,
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (selected) Primary.copy(alpha = 0.22f) else Color(0xFF0F1B29),
             focusedContainerColor = if (selected) Primary.copy(alpha = 0.32f) else Color(0xFF1A2A3B)

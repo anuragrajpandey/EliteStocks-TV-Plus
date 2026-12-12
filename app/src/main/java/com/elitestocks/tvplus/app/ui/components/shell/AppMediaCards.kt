@@ -1,12 +1,12 @@
 package com.elitestocks.tvplus.app.ui.components.shell
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -347,7 +347,7 @@ fun LiveChannelRowSurface(
                         .padding(4.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.Star,
+                        imageVector = AppIcons.Star,
                         contentDescription = null,
                         tint = AppColors.Warning,
                         modifier = Modifier.size(11.dp)

@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.screens.epg
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import android.view.inputmethod.InputMethodManager
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -20,8 +22,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -346,7 +346,7 @@ internal fun GuideSearchField(
             verticalAlignment = Alignment.CenterVertically
         ) {
             androidx.tv.material3.Icon(
-                imageVector = Icons.Default.Search,
+                imageVector = AppIcons.Search,
                 contentDescription = null,
                 tint = if (isFocused) Primary else OnSurfaceDim
             )
@@ -553,7 +553,7 @@ internal fun GuideDayRow(
                         contentColor = if (isSelected) Primary else OnSurface,
                         focusedContentColor = OnSurface
                     ),
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+                    shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                     border = ClickableSurfaceDefaults.border(
                         focusedBorder = Border(
                             border = BorderStroke(2.dp, FocusBorder),
@@ -604,7 +604,7 @@ internal fun GuideViewOptionsRow(
                         contentColor = if (showScheduledOnly) Primary else OnSurface,
                         focusedContentColor = OnSurface
                     ),
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+                    shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                     border = ClickableSurfaceDefaults.border(
                         focusedBorder = Border(
                             border = BorderStroke(2.dp, FocusBorder),
@@ -682,7 +682,7 @@ internal fun GuideShortcutChip(
             contentColor = if (isSelected) Primary else OnSurface,
             focusedContentColor = OnSurface
         ),
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
         border = ClickableSurfaceDefaults.border(
             focusedBorder = Border(
                 border = BorderStroke(2.dp, FocusBorder),

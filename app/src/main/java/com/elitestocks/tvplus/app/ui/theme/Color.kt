@@ -27,7 +27,7 @@ val AccentGreen = AppColors.Success
 val AccentAmber = AppColors.Warning
 val AccentCyan = AppColors.Info
 
-val OnPrimary = Color(0xFFFFFFFF)
+val OnPrimary = AppColors.OnBrand
 val Secondary = AppColors.Success
 val ErrorColor = AccentRed
 

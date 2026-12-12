@@ -845,7 +845,7 @@ private fun FavoriteChannelsRow(
             )
             TvClickableSurface(
                 onClick = onSeeAll,
-                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+                shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                 colors = ClickableSurfaceDefaults.colors(
                     containerColor = Primary.copy(alpha = 0.12f),
                     focusedContainerColor = Primary.copy(alpha = 0.22f),

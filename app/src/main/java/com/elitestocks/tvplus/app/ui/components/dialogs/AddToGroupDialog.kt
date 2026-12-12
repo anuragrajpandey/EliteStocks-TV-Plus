@@ -1,16 +1,13 @@
 package com.elitestocks.tvplus.app.ui.components.dialogs
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -136,7 +133,7 @@ fun AddToGroupDialog(
                                 onClick = safeDismiss,
                                 modifier = Modifier.mouseClickable(onClick = safeDismiss)
                             ) {
-                                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.add_group_close_cd))
+                                Icon(AppIcons.Close, contentDescription = stringResource(R.string.add_group_close_cd))
                             }
                         }
 
@@ -173,7 +170,7 @@ fun AddToGroupDialog(
                                 )
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Star,
+                                    imageVector = AppIcons.Star,
                                     contentDescription = if (isFavorite) stringResource(R.string.add_group_remove_favorites)
                                         else stringResource(R.string.add_group_add_favorites),
                                     tint = Color.Black
@@ -254,7 +251,7 @@ fun AddToGroupDialog(
                                 )
                             ) {
                                     Icon(
-                                        imageVector = Icons.Default.Add,
+                                        imageVector = AppIcons.Add,
                                         contentDescription = stringResource(R.string.multiview_add_to_split),
                                         tint = if (isFocused) Color.Black else Color.White
                                     )
@@ -293,7 +290,7 @@ fun AddToGroupDialog(
                                     )
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Lock,
+                                        imageVector = AppIcons.Lock,
                                         contentDescription = stringResource(R.string.channel_action_hide),
                                         tint = if (isFocused) Color.Black else AppColors.TextPrimary
                                     )
@@ -334,7 +331,7 @@ fun AddToGroupDialog(
                                     )
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Close,
+                                        imageVector = AppIcons.Close,
                                         contentDescription = stringResource(R.string.channel_options_remove_from_recent),
                                         tint = if (isFocused) Color.Black else MaterialTheme.colorScheme.onErrorContainer
                                     )
@@ -434,7 +431,7 @@ fun AddToGroupDialog(
                                 contentColor = if (isFocused) Color.Black else AppColors.TextPrimary
                             )
                         ) {
-                            Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_group_create_new_btn))
+                            Icon(AppIcons.Add, contentDescription = stringResource(R.string.add_group_create_new_btn))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(stringResource(R.string.add_group_create_new_btn))
                         }

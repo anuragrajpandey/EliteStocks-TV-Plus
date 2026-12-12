@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.screens.search
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.annotation.StringRes
 import com.elitestocks.tvplus.app.ui.interaction.TvClickableSurface
 
@@ -37,10 +39,6 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Star
 import androidx.tv.material3.*
 import com.elitestocks.tvplus.app.R
 import com.elitestocks.tvplus.app.ui.components.CategoryRow
@@ -955,7 +953,7 @@ private fun SearchPill(
     TvClickableSurface(
         modifier = modifier,
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(CircleShape),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (selected) Primary.copy(alpha = 0.22f) else Surface.copy(alpha = 0.72f),
@@ -1246,14 +1244,14 @@ private fun SearchItemActionsDialog(
                         onClick = safeDismiss,
                         modifier = Modifier.mouseClickable(onClick = safeDismiss)
                     ) {
-                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.search_actions_dismiss))
+                        Icon(AppIcons.Close, contentDescription = stringResource(R.string.search_actions_dismiss))
                     }
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     // ── Favorite toggle ──────────────────────────────
                     SearchActionButton(
-                        icon = Icons.Default.Star,
+                        icon = AppIcons.Star,
                         label = if (isFavorite) stringResource(R.string.search_actions_remove_favorite)
                                 else stringResource(R.string.search_actions_add_favorite),
                         isActive = isFavorite,
@@ -1264,14 +1262,14 @@ private fun SearchItemActionsDialog(
                     // ── Hide category ────────────────────────────────
                     if (onHide != null) {
                         SearchActionButton(
-                            icon = Icons.Default.Close,
+                            icon = AppIcons.Close,
                             label = stringResource(R.string.search_actions_hide_category),
                             isActive = false,
                             onClick = { if (canInteract) onHide() }
                         )
                     } else {
                         SearchActionButton(
-                            icon = Icons.Default.Close,
+                            icon = AppIcons.Close,
                             label = stringResource(R.string.search_actions_hide_no_category),
                             isActive = false,
                             enabled = false,
@@ -1282,7 +1280,7 @@ private fun SearchItemActionsDialog(
                     // ── Parental lock toggle ─────────────────────────
                     if (onToggleLock != null) {
                         SearchActionButton(
-                            icon = Icons.Default.Lock,
+                            icon = AppIcons.Lock,
                             label = if (isProtected) stringResource(R.string.search_actions_unlock)
                                     else stringResource(R.string.search_actions_lock),
                             isActive = isProtected,
@@ -1290,7 +1288,7 @@ private fun SearchItemActionsDialog(
                         )
                     } else {
                         SearchActionButton(
-                            icon = Icons.Default.Lock,
+                            icon = AppIcons.Lock,
                             label = stringResource(R.string.search_actions_lock_no_category),
                             isActive = false,
                             enabled = false,

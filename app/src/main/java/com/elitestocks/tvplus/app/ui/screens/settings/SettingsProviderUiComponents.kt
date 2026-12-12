@@ -51,7 +51,7 @@ internal fun ProviderSelectorTab(
                 focusRequester = focusRequester,
                 onClick = onClick
             ),
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (isSelected) Primary.copy(alpha = 0.18f) else SurfaceElevated,
             focusedContainerColor = Primary.copy(alpha = 0.34f)

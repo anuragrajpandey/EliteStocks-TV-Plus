@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.components.shell
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import android.content.Context
 import android.content.ContextWrapper
 import androidx.annotation.StringRes
@@ -25,15 +27,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -345,7 +338,7 @@ fun AppTopBarCloseAction(
         )
     ) {
         Icon(
-            imageVector = Icons.AutoMirrored.Filled.ExitToApp,
+            imageVector = AppIcons.ExitToApp,
             contentDescription = contentDescription,
             modifier = Modifier.size(18.dp)
         )
@@ -520,7 +513,7 @@ fun AppSectionHeader(
                         focusRequester = actionFocusRequester,
                         onClick = onActionClick
                     ),
-                shape = ClickableSurfaceDefaults.shape(shapes.pill),
+                shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                 colors = ClickableSurfaceDefaults.colors(
                     containerColor = AppColors.Brand.copy(alpha = 0.12f),
                     focusedContainerColor = AppColors.Brand.copy(alpha = 0.22f),
@@ -652,7 +645,7 @@ fun LoadMoreCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Default.Info,
+                imageVector = AppIcons.Info,
                 contentDescription = label,
                 tint = AppColors.Brand,
                 modifier = Modifier.size(18.dp)
@@ -864,7 +857,7 @@ private fun buildDestinationItems(
             when (destination) {
                 AppTopLevelDestination.MOVIES,
                 AppTopLevelDestination.SERIES -> if (!insertedVod) {
-                    add(DestinationItem(Routes.VOD, R.string.nav_vod, Icons.Default.Star))
+                    add(DestinationItem(Routes.VOD, R.string.nav_vod, AppIcons.Star))
                     insertedVod = true
                 }
                 else -> add(destination.toDestinationItem())
@@ -892,14 +885,14 @@ private fun rememberDestinationItems(): List<DestinationItem> {
 }
 
 private fun AppTopLevelDestination.toDestinationItem(): DestinationItem = when (this) {
-    AppTopLevelDestination.HOME -> DestinationItem(Routes.HOME, R.string.nav_home, Icons.Default.Home)
-    AppTopLevelDestination.LIVE_TV -> DestinationItem(Routes.LIVE_TV, R.string.nav_live_tv, Icons.Default.PlayArrow)
-    AppTopLevelDestination.MOVIES -> DestinationItem(Routes.MOVIES, R.string.nav_movies, Icons.Default.Star)
-    AppTopLevelDestination.SERIES -> DestinationItem(Routes.SERIES, R.string.nav_series, Icons.Default.Menu)
-    AppTopLevelDestination.GUIDE -> DestinationItem(Routes.EPG, R.string.nav_epg, Icons.Default.Info)
-    AppTopLevelDestination.SEARCH -> DestinationItem(Routes.SEARCH, R.string.search_title, Icons.Default.Search)
+    AppTopLevelDestination.HOME -> DestinationItem(Routes.HOME, R.string.nav_home, AppIcons.Home)
+    AppTopLevelDestination.LIVE_TV -> DestinationItem(Routes.LIVE_TV, R.string.nav_live_tv, AppIcons.PlayArrow)
+    AppTopLevelDestination.MOVIES -> DestinationItem(Routes.MOVIES, R.string.nav_movies, AppIcons.Star)
+    AppTopLevelDestination.SERIES -> DestinationItem(Routes.SERIES, R.string.nav_series, AppIcons.Menu)
+    AppTopLevelDestination.GUIDE -> DestinationItem(Routes.EPG, R.string.nav_epg, AppIcons.Info)
+    AppTopLevelDestination.SEARCH -> DestinationItem(Routes.SEARCH, R.string.search_title, AppIcons.Search)
     AppTopLevelDestination.PLUGINS -> DestinationItem(Routes.PLUGINS, R.string.nav_plugins, PluginBlocksIcon)
-    AppTopLevelDestination.SETTINGS -> DestinationItem(Routes.SETTINGS, R.string.nav_settings, Icons.Default.Settings)
+    AppTopLevelDestination.SETTINGS -> DestinationItem(Routes.SETTINGS, R.string.nav_settings, AppIcons.Settings)
 }
 
 private fun Context.findMainActivity(): MainActivity? {

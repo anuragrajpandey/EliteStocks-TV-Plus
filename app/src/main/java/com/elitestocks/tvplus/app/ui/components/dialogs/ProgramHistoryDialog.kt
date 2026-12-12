@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.components.dialogs
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -15,8 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.tv.material3.Icon
 import androidx.tv.material3.IconButton
 import androidx.tv.material3.ClickableSurfaceDefaults
@@ -98,7 +98,7 @@ fun ProgramHistoryDialog(
                     )
                     TvIconButton(onClick = onDismiss) {
                         Icon(
-                            imageVector = Icons.Default.Close,
+                            imageVector = AppIcons.Close,
                             contentDescription = stringResource(R.string.add_group_close_cd)
                         )
                     }

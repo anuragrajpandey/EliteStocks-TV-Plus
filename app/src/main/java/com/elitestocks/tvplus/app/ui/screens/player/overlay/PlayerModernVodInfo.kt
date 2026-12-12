@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.screens.player.overlay
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,10 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.runtime.Composable
@@ -205,7 +203,7 @@ fun PlayerModernVodInfo(
             )
             TvClickableSurface(
                 onClick = onTogglePlayPause,
-                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+                shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                 colors = ClickableSurfaceDefaults.colors(
                     containerColor = Primary.copy(alpha = 0.90f),
                     focusedContainerColor = Primary
@@ -217,7 +215,7 @@ fun PlayerModernVodInfo(
                 }
             ) {
                 Icon(
-                    imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                    imageVector = if (isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                     contentDescription = null,
                     tint = androidx.compose.ui.graphics.Color.White,
                     modifier = Modifier.size(30.dp)
@@ -232,7 +230,7 @@ fun PlayerModernVodInfo(
             if (showNextEpisodeAction) {
                 TvClickableSurface(
                     onClick = onPlayNextEpisode,
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+                    shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.10f),
                         focusedContainerColor = Primary.copy(alpha = 0.92f)
@@ -244,7 +242,7 @@ fun PlayerModernVodInfo(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(7.dp)
                     ) {
-                        Icon(Icons.Default.SkipNext, contentDescription = null, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(22.dp))
+                        Icon(AppIcons.SkipNext, contentDescription = null, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(22.dp))
                         Text("Next Episode", color = androidx.compose.ui.graphics.Color.White, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                     }
                 }
@@ -276,7 +274,7 @@ private fun PlayerModernTransportButton(
 ) {
     TvClickableSurface(
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.10f),
             focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.28f)
@@ -295,7 +293,7 @@ private fun PlayerModernActionChip(
 ) {
     TvClickableSurface(
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.075f),
             focusedContainerColor = Primary.copy(alpha = 0.86f)

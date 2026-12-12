@@ -169,7 +169,7 @@ fun ChannelListOverlay(
                                             onOverlayInteracted()
                                             onOpenLastGroup()
                                         },
-                                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+                                        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                                         colors = ClickableSurfaceDefaults.colors(
                                             containerColor = AppColors.SurfaceEmphasis,
                                             focusedContainerColor = Primary
@@ -235,7 +235,7 @@ fun ChannelListOverlay(
                                                     onSelectChannel(channel.id)
                                                     onDismiss()
                                                 },
-                                                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+                                                shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                                                 colors = ClickableSurfaceDefaults.colors(
                                                     containerColor = AppColors.SurfaceEmphasis,
                                                     focusedContainerColor = Primary

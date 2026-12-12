@@ -12,15 +12,28 @@ import com.elitestocks.tvplus.app.ui.design.rememberAppTypography
 
 private val DarkColorScheme = darkColorScheme(
     primary = AppColors.Brand,
-    onPrimary = OnPrimary,
+    onPrimary = AppColors.OnBrand,
+    primaryContainer = AppColors.SurfaceAccent,
+    onPrimaryContainer = AppColors.BrandStrong,
+    inversePrimary = AppColors.BrandStrong,
+    secondary = AppColors.BrandStrong,
+    onSecondary = AppColors.OnBrand,
+    secondaryContainer = AppColors.SurfaceEmphasis,
+    onSecondaryContainer = AppColors.TextPrimary,
     surface = AppColors.Surface,
     onSurface = AppColors.TextPrimary,
     surfaceVariant = AppColors.SurfaceElevated,
     onSurfaceVariant = AppColors.TextSecondary,
     background = AppColors.CanvasElevated,
     onBackground = AppColors.TextPrimary,
+    // Focused surfaces and buttons turn gold with dark text instead of the default white.
+    inverseSurface = AppColors.Brand,
+    inverseOnSurface = AppColors.OnBrand,
     error = AppColors.Live,
-    onError = OnPrimary
+    onError = AppColors.TextPrimary,
+    border = AppColors.Focus,
+    borderVariant = AppColors.Outline,
+    scrim = AppColors.Canvas
 )
 
 @Composable

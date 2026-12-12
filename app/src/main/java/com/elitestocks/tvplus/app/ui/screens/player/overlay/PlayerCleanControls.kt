@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.screens.player.overlay
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,21 +15,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AspectRatio
-import androidx.compose.material.icons.filled.AudioFile
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Forward10
-import androidx.compose.material.icons.filled.HighQuality
-import androidx.compose.material.icons.filled.MoreHoriz
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Replay10
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.Subtitles
-import androidx.compose.material.icons.filled.VolumeOff
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.runtime.Composable
@@ -183,7 +170,7 @@ fun PlayerCleanControls(
                         )
                     }
                 }
-                CleanIconButton(Icons.Default.Close, stringResource(R.string.settings_close_app), onClose)
+                CleanIconButton(AppIcons.Close, stringResource(R.string.settings_close_app), onClose)
             }
 
             Column(
@@ -258,13 +245,13 @@ fun PlayerCleanControls(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     CleanIconButton(
-                        if (isMuted) Icons.Default.VolumeOff else Icons.Default.VolumeUp,
+                        if (isMuted) AppIcons.VolumeOff else AppIcons.VolumeUp,
                         if (isMuted) stringResource(R.string.player_unmute) else stringResource(R.string.player_mute),
                         onToggleMute,
                         primaryControlSize
                     )
                     CleanIconButton(
-                        Icons.Default.Replay10,
+                        AppIcons.Replay10,
                         stringResource(R.string.player_rewind),
                         onSeekBackward,
                         primaryControlSize,
@@ -272,7 +259,7 @@ fun PlayerCleanControls(
                     )
                     TvClickableSurface(
                         onClick = { onUserInteraction(); onTogglePlayPause() },
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+                        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = Primary.copy(alpha = 0.92f),
                             focusedContainerColor = Primary
@@ -291,7 +278,7 @@ fun PlayerCleanControls(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                                imageVector = if (isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                                 contentDescription = null,
                                 tint = ClearWhite,
                                 modifier = Modifier.size(34.dp)
@@ -299,29 +286,29 @@ fun PlayerCleanControls(
                         }
                     }
                     CleanIconButton(
-                        Icons.Default.Forward10,
+                        AppIcons.Forward10,
                         stringResource(R.string.player_forward),
                         onSeekForward,
                         primaryControlSize,
                         focusDown = quickActionsFocusRequester
                     )
                     if (showEpisodesAction) {
-                        CleanIconButton(Icons.Default.SkipNext, stringResource(R.string.player_episodes), onOpenEpisodes, primaryControlSize)
+                        CleanIconButton(AppIcons.SkipNext, stringResource(R.string.player_episodes), onOpenEpisodes, primaryControlSize)
                     }
 
                     Spacer(Modifier.weight(1f))
 
                     if (subtitleTrackCount > 0 || liveTranslationAvailable) {
-                        CleanIconButton(Icons.Default.Subtitles, stringResource(R.string.player_subs), onOpenSubtitleTracks, primaryControlSize)
+                        CleanIconButton(AppIcons.Subtitles, stringResource(R.string.player_subs), onOpenSubtitleTracks, primaryControlSize)
                     }
                     if (audioTrackCount > 0) {
-                        CleanIconButton(Icons.Default.AudioFile, stringResource(R.string.player_audio), onOpenAudioTracks, primaryControlSize)
+                        CleanIconButton(AppIcons.AudioFile, stringResource(R.string.player_audio), onOpenAudioTracks, primaryControlSize)
                     }
                     if (videoQualityCount > 0) {
-                        CleanIconButton(Icons.Default.HighQuality, stringResource(R.string.player_video_quality), onOpenVideoTracks, primaryControlSize)
+                        CleanIconButton(AppIcons.HighQuality, stringResource(R.string.player_video_quality), onOpenVideoTracks, primaryControlSize)
                     }
-                    CleanIconButton(Icons.Default.Settings, "Playback speed", onOpenPlaybackSpeed, primaryControlSize)
-                    CleanIconButton(Icons.Default.AspectRatio, aspectRatioLabel, onToggleAspectRatio, primaryControlSize)
+                    CleanIconButton(AppIcons.Settings, "Playback speed", onOpenPlaybackSpeed, primaryControlSize)
+                    CleanIconButton(AppIcons.AspectRatio, aspectRatioLabel, onToggleAspectRatio, primaryControlSize)
                 }
 
                 if (live || audioVideoSyncEnabled || showExternalPlayerAction) {
@@ -334,18 +321,18 @@ fun PlayerCleanControls(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         if (live) {
-                            CleanIconButton(Icons.Default.Replay10, stringResource(R.string.player_jump_to_live), onSeekToLiveEdge)
-                            CleanIconButton(Icons.Default.Settings, stringResource(R.string.player_idle_standby_after), onOpenIdleStandbyTimer)
-                            CleanIconButton(Icons.Default.Settings, "Audio/video sync", onOpenAudioVideoSync)
-                            CleanIconButton(Icons.Default.Settings, stringResource(R.string.multiview_nav), onOpenSplitScreen)
+                            CleanIconButton(AppIcons.Replay10, stringResource(R.string.player_jump_to_live), onSeekToLiveEdge)
+                            CleanIconButton(AppIcons.Settings, stringResource(R.string.player_idle_standby_after), onOpenIdleStandbyTimer)
+                            CleanIconButton(AppIcons.Settings, "Audio/video sync", onOpenAudioVideoSync)
+                            CleanIconButton(AppIcons.Settings, stringResource(R.string.multiview_nav), onOpenSplitScreen)
                         } else {
-                            CleanIconButton(Icons.Default.Settings, stringResource(R.string.player_idle_standby_after), onOpenIdleStandbyTimer)
+                            CleanIconButton(AppIcons.Settings, stringResource(R.string.player_idle_standby_after), onOpenIdleStandbyTimer)
                         }
                         if (audioVideoSyncEnabled && !live) {
-                            CleanIconButton(Icons.Default.Settings, "Audio/video sync", onOpenAudioVideoSync)
+                            CleanIconButton(AppIcons.Settings, "Audio/video sync", onOpenAudioVideoSync)
                         }
                         if (showExternalPlayerAction) {
-                            CleanIconButton(Icons.Default.MoreHoriz, stringResource(R.string.player_open_in_external_player), onOpenExternalPlayer)
+                            CleanIconButton(AppIcons.MoreHoriz, stringResource(R.string.player_open_in_external_player), onOpenExternalPlayer)
                         }
                         if (live && timeshiftUiState.available) {
                             Text(
@@ -372,7 +359,7 @@ private fun CleanIconButton(
 ) {
     TvClickableSurface(
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = Glass,
             focusedContainerColor = Primary.copy(alpha = 0.96f)

@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.screens.home
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.BorderStroke
@@ -30,8 +32,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.Icons
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -1135,7 +1135,7 @@ fun HomeScreen(
                                 ) {
                                     if (hasBlockedCategorySearch) {
                                         Icon(
-                                            imageVector = Icons.Filled.Lock,
+                                            imageVector = AppIcons.Lock,
                                             contentDescription = null,
                                             tint = OnBackground,
                                             modifier = Modifier.size(34.dp)

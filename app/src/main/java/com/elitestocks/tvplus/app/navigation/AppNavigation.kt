@@ -507,7 +507,33 @@ fun AppNavigation(mainActivity: MainActivity) {
 
     NavHost(
         navController = navController,
-        startDestination = Routes.WELCOME
+        startDestination = Routes.WELCOME,
+        enterTransition = {
+            androidx.compose.animation.fadeIn(
+                androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Screen, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+            ) + androidx.compose.animation.scaleIn(
+                initialScale = 0.985f,
+                animationSpec = androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Screen, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+            )
+        },
+        exitTransition = {
+            androidx.compose.animation.fadeOut(
+                androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Fast, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+            )
+        },
+        popEnterTransition = {
+            androidx.compose.animation.fadeIn(
+                androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Screen, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+            ) + androidx.compose.animation.scaleIn(
+                initialScale = 1.012f,
+                animationSpec = androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Screen, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+            )
+        },
+        popExitTransition = {
+            androidx.compose.animation.fadeOut(
+                androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Fast, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+            )
+        }
     ) {
         composable(Routes.WELCOME) {
             WelcomeScreen(

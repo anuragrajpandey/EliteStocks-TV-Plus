@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.screens.player.overlay
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
@@ -19,8 +21,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -729,7 +729,7 @@ private fun CompactTimeshiftTransport(
                     TvClickableSurface(
                         onClick = { runTransportAction(transportReady, onTogglePlayPause) },
                         enabled = transportReady,
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+                        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = Primary.copy(alpha = 0.88f),
                             focusedContainerColor = Primary,
@@ -751,7 +751,7 @@ private fun CompactTimeshiftTransport(
                                 )
                             } else {
                                 androidx.tv.material3.Icon(
-                                    imageVector = Icons.Default.PlayArrow,
+                                    imageVector = AppIcons.PlayArrow,
                                     contentDescription = stringResource(R.string.player_play),
                                     tint = Color.White,
                                     modifier = Modifier.size(26.dp)

@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.screens.player.overlay
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -30,8 +32,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.ui.draw.clip
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -482,7 +482,7 @@ private fun PlayerTopBar(
 
                 TvClickableSurface(
                     onClick = onClose,
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(999.dp)),
+                    shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = Color.White.copy(alpha = 0.12f),
                         focusedContainerColor = Primary.copy(alpha = 0.9f)
@@ -1140,7 +1140,7 @@ private fun PlayerVodInfo(
                     )
                     TvClickableSurface(
                         onClick = onTogglePlayPause,
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50)),
+                        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = Primary.copy(alpha = 0.84f),
                             focusedContainerColor = Primary
@@ -1162,7 +1162,7 @@ private fun PlayerVodInfo(
                                 )
                             } else {
                                 Icon(
-                                    imageVector = Icons.Default.PlayArrow,
+                                    imageVector = AppIcons.PlayArrow,
                                     contentDescription = stringResource(R.string.player_play),
                                     tint = Color.White,
                                     modifier = Modifier.size(playIconSize)
@@ -1452,7 +1452,7 @@ private fun PlayerTransportButton(
 
     TvClickableSurface(
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50)),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = Color.White.copy(alpha = 0.1f),
             focusedContainerColor = Color.White.copy(alpha = 0.3f)
@@ -1684,7 +1684,7 @@ private fun LiveTimeshiftScrubber(
                     )
                     TvClickableSurface(
                         onClick = onTogglePlayPause,
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50)),
+                        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = Primary.copy(alpha = 0.84f),
                             focusedContainerColor = Primary
@@ -1699,7 +1699,7 @@ private fun LiveTimeshiftScrubber(
                                 Text(text = "II", style = MaterialTheme.typography.headlineMedium, color = Color.White)
                             } else {
                                 Icon(
-                                    imageVector = Icons.Default.PlayArrow,
+                                    imageVector = AppIcons.PlayArrow,
                                     contentDescription = stringResource(R.string.player_play),
                                     tint = Color.White,
                                     modifier = Modifier.size(30.dp)

@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.components
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,9 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -115,7 +114,7 @@ fun LiveSourceSwitcher(
                     color = if (isFocused) Primary else OnBackground
                 )
                 Icon(
-                    imageVector = if (showSourceList) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                    imageVector = if (showSourceList) AppIcons.KeyboardArrowUp else AppIcons.KeyboardArrowDown,
                     contentDescription = null,
                     tint = OnSurfaceDim
                 )

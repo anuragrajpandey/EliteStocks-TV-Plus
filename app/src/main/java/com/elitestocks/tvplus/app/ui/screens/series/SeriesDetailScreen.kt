@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.screens.series
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -25,9 +27,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -584,7 +583,7 @@ private fun SeriesDetailFavoriteAction(
         )
     ) {
         Icon(
-            imageVector = if (series.isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+            imageVector = if (series.isFavorite) AppIcons.Favorite else AppIcons.FavoriteBorder,
             contentDescription = stringResource(
                 if (series.isFavorite) R.string.favorites_remove else R.string.favorites_add
             )
@@ -600,7 +599,7 @@ fun SeasonChip(
 ) {
     TvClickableSurface(
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(shape = RoundedCornerShape(999.dp)),
+        shape = ClickableSurfaceDefaults.shape(shape = com.elitestocks.tvplus.app.ui.design.AppButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (isSelected) AppColors.BrandMuted else AppColors.SurfaceElevated,
             contentColor = AppColors.TextPrimary,

@@ -2,6 +2,12 @@ package com.elitestocks.tvplus.app.ui.interaction
 
 import android.view.KeyEvent
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.ui.unit.dp
+import com.elitestocks.tvplus.app.ui.design.AppButtonShape
+import com.elitestocks.tvplus.app.ui.design.AppColors
+import com.elitestocks.tvplus.app.ui.design.FocusSpec
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
@@ -80,25 +86,28 @@ fun TvButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    scale: ButtonScale = ButtonDefaults.scale(),
+    scale: ButtonScale = appButtonScale(),
     glow: ButtonGlow = ButtonDefaults.glow(),
     interactionSource: MutableInteractionSource? = null,
-    shape: ButtonShape = ButtonDefaults.shape(),
-    colors: ButtonColors = ButtonDefaults.colors(),
+    shape: ButtonShape = appButtonShape(),
+    colors: ButtonColors = appButtonColors(),
     border: ButtonBorder = ButtonDefaults.border(),
-    contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
+    contentPadding: PaddingValues = AppButtonContentPadding,
     content: @Composable RowScope.() -> Unit,
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .then(modifier)
             .activateOnRemoteKey(enabled = enabled, onClick = onClick)
             .mouseClickable(onClick = onClick, enabled = enabled),
         enabled = enabled,
         scale = scale,
         glow = glow,
         interactionSource = interactionSource,
-        shape = shape,
+        // Every button in the app shares one rounded-rectangle shape.
+        shape = appButtonShape(),
         colors = colors,
         border = border,
         contentPadding = contentPadding,
@@ -116,11 +125,11 @@ fun TvIconButton(
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
     enabled: Boolean = true,
-    scale: ButtonScale = IconButtonDefaults.scale(),
+    scale: ButtonScale = appIconButtonScale(),
     glow: ButtonGlow = IconButtonDefaults.glow(),
     interactionSource: MutableInteractionSource? = null,
-    shape: ButtonShape = IconButtonDefaults.shape(),
-    colors: ButtonColors = IconButtonDefaults.colors(),
+    shape: ButtonShape = appIconButtonShape(),
+    colors: ButtonColors = appIconButtonColors(),
     border: ButtonBorder = IconButtonDefaults.border(),
     content: @Composable BoxScope.() -> Unit,
 ) {
@@ -130,7 +139,9 @@ fun TvIconButton(
         // Same reason as TvClickableSurface: if a long-click handler is set,
         // let the native TV IconButton see the full key sequence instead of
         // collapsing it via activateOnRemoteKey.
-        modifier = modifier
+        modifier = Modifier
+            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+            .then(modifier)
             .then(
                 if (onLongClick != null) Modifier
                 else Modifier.activateOnRemoteKey(enabled = enabled, onClick = onClick)
@@ -140,7 +151,7 @@ fun TvIconButton(
         scale = scale,
         glow = glow,
         interactionSource = interactionSource,
-        shape = shape,
+        shape = appIconButtonShape(),
         colors = colors,
         border = border,
         content = content,
@@ -167,3 +178,47 @@ private fun Modifier.activateOnRemoteKey(
     }
     nativeEvent.action == KeyEvent.ACTION_DOWN || nativeEvent.action == KeyEvent.ACTION_UP
 }
+
+private val AppButtonContentPadding = PaddingValues(horizontal = 22.dp, vertical = 12.dp)
+
+@Composable
+private fun appButtonShape(): ButtonShape = ButtonDefaults.shape(shape = AppButtonShape)
+
+@Composable
+private fun appIconButtonShape(): ButtonShape = IconButtonDefaults.shape(shape = AppButtonShape)
+
+@Composable
+private fun appButtonScale(): ButtonScale = ButtonDefaults.scale(
+    focusedScale = FocusSpec.FocusedScale,
+    pressedScale = FocusSpec.PressedScale
+)
+
+@Composable
+private fun appIconButtonScale(): ButtonScale = IconButtonDefaults.scale(
+    focusedScale = FocusSpec.FocusedScale,
+    pressedScale = FocusSpec.PressedScale
+)
+
+@Composable
+private fun appButtonColors(): ButtonColors = ButtonDefaults.colors(
+    containerColor = AppColors.SurfaceElevated,
+    contentColor = AppColors.TextPrimary,
+    focusedContainerColor = AppColors.Brand,
+    focusedContentColor = AppColors.OnBrand,
+    pressedContainerColor = AppColors.BrandStrong,
+    pressedContentColor = AppColors.OnBrand,
+    disabledContainerColor = AppColors.Surface,
+    disabledContentColor = AppColors.TextDisabled
+)
+
+@Composable
+private fun appIconButtonColors(): ButtonColors = IconButtonDefaults.colors(
+    containerColor = AppColors.SurfaceElevated,
+    contentColor = AppColors.TextPrimary,
+    focusedContainerColor = AppColors.Brand,
+    focusedContentColor = AppColors.OnBrand,
+    pressedContainerColor = AppColors.BrandStrong,
+    pressedContentColor = AppColors.OnBrand,
+    disabledContainerColor = AppColors.Surface,
+    disabledContentColor = AppColors.TextDisabled
+)

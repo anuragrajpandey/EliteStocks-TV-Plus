@@ -1,5 +1,7 @@
 package com.elitestocks.tvplus.app.ui.components
 
+import com.elitestocks.tvplus.app.ui.design.AppIcons
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -17,8 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
@@ -308,7 +308,7 @@ fun ChannelCard(
             ) {
                 if (channel.isFavorite) {
                     Icon(
-                        imageVector = Icons.Filled.Star,
+                        imageVector = AppIcons.Star,
                         contentDescription = null,
                         tint = AccentAmber,
                         modifier = Modifier.size(14.dp)
@@ -456,7 +456,7 @@ fun MovieCard(
                         .padding(4.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.Star,
+                        imageVector = AppIcons.Star,
                         contentDescription = null,
                         tint = AccentAmber,
                         modifier = Modifier.size(12.dp)
@@ -580,7 +580,7 @@ fun SeriesCard(
                         .padding(4.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.Star,
+                        imageVector = AppIcons.Star,
                         contentDescription = null,
                         tint = AccentAmber,
                         modifier = Modifier.size(12.dp)
