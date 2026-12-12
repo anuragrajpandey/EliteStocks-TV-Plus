@@ -49,6 +49,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import com.elitestocks.tvplus.domain.util.AdultContentVisibilityPolicy
 import kotlinx.coroutines.flow.flowOf
@@ -319,7 +320,7 @@ class DashboardViewModel @Inject constructor(
                 favorites
                     .filter { it.groupId == null }
                     .sortedBy { it.position }
-                    .map { it.contentId }
+                    .map { RecentChannelKey(providerId = it.providerId, contentId = it.contentId) }
                     .take(FAVORITE_CHANNEL_LIMIT)
             }
             .flatMapLatest(::loadChannelsByOrderedIds)
