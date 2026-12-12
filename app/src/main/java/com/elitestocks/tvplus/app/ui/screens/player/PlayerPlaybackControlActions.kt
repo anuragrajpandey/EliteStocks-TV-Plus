@@ -70,9 +70,18 @@ fun PlayerViewModel.toggleAspectRatio() {
     }
     _aspectRatio.value = nextRatio
 
-    if (currentContentId != -1L) {
+    // Saved per live channel only: the preference table is keyed by channel id, and movie or
+    // episode ids do not exist there (saving them violates a foreign key and crashed the app).
+    if (currentContentType == ContentType.LIVE && currentContentId > 0L) {
+        val channelId = currentContentId
         viewModelScope.launch {
-            playerPreferencesCoordinator.setAspectRatioForChannel(currentContentId, nextRatio.name)
+            try {
+                playerPreferencesCoordinator.setAspectRatioForChannel(channelId, nextRatio.name)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                // Persisting the picture size is best effort and must never interrupt playback.
+            }
         }
     }
 }

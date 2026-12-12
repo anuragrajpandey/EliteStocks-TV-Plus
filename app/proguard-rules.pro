@@ -93,7 +93,5 @@
 -renamesourcefileattribute SourceFile
 -keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations
 
-# TEMPORARY DIAGNOSTICS: readable crash stack traces. Remove once the crash is fixed.
--dontobfuscate
--dontoptimize
+# Keep source file and line numbers so crash reports stay useful.
 -keepattributes SourceFile,LineNumberTable
