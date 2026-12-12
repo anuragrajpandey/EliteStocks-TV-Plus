@@ -38,7 +38,7 @@ internal fun SettingsNavigationRail(
         SettingsNavEntry(
             label = stringResource(R.string.settings_playback),
             icon = ">",
-            accent = Color(0xFF9E8FFF)
+            accent = Color(0xFFFFD98A)
         ),
         SettingsNavEntry(
             label = stringResource(R.string.settings_browsing),
@@ -63,7 +63,7 @@ internal fun SettingsNavigationRail(
         SettingsNavEntry(
             label = stringResource(R.string.settings_about),
             icon = "i",
-            accent = Color(0xFF78909C)
+            accent = Color(0xFF8F8570)
         )
     )
 

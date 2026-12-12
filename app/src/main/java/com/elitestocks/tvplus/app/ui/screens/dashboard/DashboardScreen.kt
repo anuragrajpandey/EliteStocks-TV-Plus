@@ -359,9 +359,9 @@ private fun DashboardHero(
                     .background(
                         Brush.horizontalGradient(
                             colors = listOf(
-                                Color.Black.copy(alpha = 0.88f),
-                                Color.Black.copy(alpha = 0.72f),
-                                Color.Black.copy(alpha = 0.34f)
+                                AppColors.Canvas.copy(alpha = 0.94f),
+                                AppColors.Canvas.copy(alpha = 0.78f),
+                                AppColors.Canvas.copy(alpha = 0.28f)
                             )
                         )
                     )
@@ -558,14 +558,8 @@ private fun DashboardActionButton(
     label: String,
     onClick: () -> Unit
 ) {
-    TvButton(
-        onClick = onClick,
-        colors = ButtonDefaults.colors(
-            containerColor = Primary.copy(alpha = 0.18f),
-            focusedContainerColor = Primary.copy(alpha = 0.32f),
-            contentColor = TextPrimary
-        )
-    ) {
+    // App button defaults: dark chip at rest, solid gold with dark text when focused.
+    TvButton(onClick = onClick) {
         Text(text = label)
     }
 }
