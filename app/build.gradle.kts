@@ -50,11 +50,11 @@ fun computeOfficialSigningCertSha256(): String {
 val officialSigningCertSha256 = computeOfficialSigningCertSha256()
 
 android {
-    namespace = "com.streamvault.app"
+    namespace = "com.elitestocks.tvplus.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.streamvault.app"
+        applicationId = "com.elitestocks.tvplus.app"
         minSdk = 25
         targetSdk = 36
         versionCode = 19
@@ -63,9 +63,8 @@ android {
         providers.gradleProperty("compatApi").orNull?.let { expectedApi ->
             testInstrumentationRunnerArguments["expected_api"] = expectedApi
         }
-        buildConfigField("String", "OFFICIAL_APPLICATION_ID", "\"com.streamvault.app\"")
+        buildConfigField("String", "OFFICIAL_APPLICATION_ID", "\"com.elitestocks.tvplus.app\"")
         buildConfigField("String", "OFFICIAL_SIGNING_CERT_SHA256", "\"$officialSigningCertSha256\"")
-        buildConfigField("String", "APP_UPDATE_CHANNEL", "\"stable\"")
         buildConfigField("long", "BUILD_TIMESTAMP_UTC", "0L")
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
@@ -110,7 +109,6 @@ android {
             initWith(getByName("release"))
             applicationIdSuffix = ".beta"
             versionNameSuffix = "-beta"
-            buildConfigField("String", "APP_UPDATE_CHANNEL", "\"beta\"")
             buildConfigField("long", "BUILD_TIMESTAMP_UTC", "${System.currentTimeMillis()}L")
             isDebuggable = false
             // Keep beta close to release behavior but faster for CI/test distribution.
@@ -152,6 +150,8 @@ android {
     lint {
         baseline = file("lint-baseline.xml")
         warningsAsErrors = true
+        // APK builds from CI must not be blocked by lint; run lint explicitly when needed.
+        checkReleaseBuilds = false
         // Dependency freshness is tracked separately from the release gate. These checks are
         // time-sensitive and would otherwise fail whenever Google publishes a newer version.
         disable += setOf("AndroidGradlePluginVersion", "GradleDependency")

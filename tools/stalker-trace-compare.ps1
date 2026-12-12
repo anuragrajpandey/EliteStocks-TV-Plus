@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)] [string] $ReferenceHar,
-    [Parameter(Mandatory = $true)] [string] $StreamVaultHar,
+    [Parameter(Mandatory = $true)] [string] $EliteStocksHar,
     [Parameter(Mandatory = $true)] [string] $OutputPath
 )
 
@@ -74,12 +74,12 @@ function Summarize-Trace($Rows) {
 }
 
 $reference = Read-SanitizedTrace $ReferenceHar
-$streamVault = Read-SanitizedTrace $StreamVaultHar
+$eliteStocks = Read-SanitizedTrace $EliteStocksHar
 $report = [pscustomobject]@{
     generatedAtUtc = [DateTimeOffset]::UtcNow.ToString('o')
     sanitization = 'Hosts, URLs, query values, headers, cookies, tokens, MAC addresses, and credentials are omitted.'
     reference = Summarize-Trace $reference
-    streamVault = Summarize-Trace $streamVault
+    eliteStocks = Summarize-Trace $eliteStocks
 }
 
 $parent = Split-Path -Parent $OutputPath

@@ -6,27 +6,25 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="com.android.providers.tv.permission.READ_EPG_DATA" />
     <uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA" />
     <uses-permission android:name="android.permission.BIND_TV_INPUT" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
     <queries>
-        <intent><action android:name="com.streamvault.plugin.API" /></intent>
+        <intent><action android:name="com.elitestocks.tvplus.plugin.API" /></intent>
         <intent><action android:name="android.intent.action.VIEW" /><data android:mimeType="video/*" /></intent>
         <intent><action android:name="android.intent.action.VIEW" /><data android:mimeType="application/x-mpegURL" /></intent>
         <intent><action android:name="android.intent.action.VIEW" /><data android:mimeType="application/vnd.apple.mpegurl" /></intent>
     </queries>
 
     <application
-        android:name=".StreamVaultApp"
+        android:name=".EliteStocksApp"
         android:allowBackup="false"
         android:banner="@drawable/app_banner"
         android:icon="@mipmap/ic_launcher_vault"
@@ -35,7 +33,7 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:usesCleartextTraffic="false"
         android:supportsRtl="true"
-        android:theme="@style/Theme.StreamVault">
+        android:theme="@style/Theme.EliteStocks">
 
         <activity
             android:name=".MainActivity"
@@ -67,26 +65,6 @@
                 <data android:scheme="file" android:pathPattern=".*\\.m3u" />
                 <data android:scheme="file" android:pathPattern=".*\\.m3u8" />
             </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:mimeType="application/json" />
-                <data android:mimeType="text/json" />
-                <data android:mimeType="application/x-json" />
-                <data android:mimeType="application/octet-stream" />
-                <data android:mimeType="text/plain" />
-                <data android:scheme="content" android:pathPattern=".*\\.json" />
-                <data android:scheme="file" android:pathPattern=".*\\.json" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="application/json" />
-                <data android:mimeType="text/json" />
-                <data android:mimeType="application/x-json" />
-                <data android:mimeType="application/octet-stream" />
-            </intent-filter>
             <meta-data android:name="android.app.searchable" android:resource="@xml/searchable" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -95,16 +73,15 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".cast.CastRouteChooserActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="singleTop" android:theme="@style/Theme.StreamVault.CastChooser" />
-        <activity android:name=".tvinput.TvInputSetupActivity" android:exported="true" android:excludeFromRecents="true" android:launchMode="singleTask" android:theme="@style/Theme.StreamVault" />
-        <activity android:name=".diagnostics.ExternalPlayerProbeActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@style/Theme.StreamVault" />
+        <activity android:name=".cast.CastRouteChooserActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="singleTop" android:theme="@style/Theme.EliteStocks.CastChooser" />
+        <activity android:name=".tvinput.TvInputSetupActivity" android:exported="true" android:excludeFromRecents="true" android:launchMode="singleTask" android:theme="@style/Theme.EliteStocks" />
+        <activity android:name=".diagnostics.ExternalPlayerProbeActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@style/Theme.EliteStocks" />
 
-        <service android:name=".tvinput.StreamVaultTvInputService" android:exported="true" android:label="EliteStocks TV Live Channels" android:permission="android.permission.BIND_TV_INPUT">
+        <service android:name=".tvinput.EliteStocksTvInputService" android:exported="true" android:label="EliteStocks TV+ Live Channels" android:permission="android.permission.BIND_TV_INPUT">
             <intent-filter><action android:name="android.media.tv.TvInputService" /></intent-filter>
             <meta-data android:name="android.media.tv.input" android:resource="@xml/tv_input_service" />
         </service>
-        <service android:name=".service.DownloadForegroundService" android:exported="false" android:foregroundServiceType="dataSync" />
-        <meta-data android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME" android:value="com.streamvault.app.cast.StreamVaultCastOptionsProvider" />
+        <meta-data android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME" android:value="com.elitestocks.tvplus.app.cast.EliteStocksCastOptionsProvider" />
         <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fileprovider" android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
         </provider>

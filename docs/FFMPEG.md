@@ -1,6 +1,6 @@
 # FFmpeg Integration
 
-EliteStocks TV bundles the Media3 FFmpeg audio decoder artifact for unsupported IPTV audio codecs.
+EliteStocks TV+ bundles the Media3 FFmpeg audio decoder artifact for unsupported IPTV audio codecs.
 
 Current product scope:
 
