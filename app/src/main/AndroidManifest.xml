@@ -75,6 +75,7 @@
 
         <activity android:name=".cast.CastRouteChooserActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="singleTop" android:theme="@style/Theme.EliteStocks.CastChooser" />
         <activity android:name=".tvinput.TvInputSetupActivity" android:exported="true" android:excludeFromRecents="true" android:launchMode="singleTask" android:theme="@style/Theme.EliteStocks" />
+        <activity android:name=".diagnostics.CrashReportActivity" android:exported="false" android:theme="@style/Theme.EliteStocks" />
         <activity android:name=".diagnostics.ExternalPlayerProbeActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@style/Theme.EliteStocks" />
 
         <service android:name=".tvinput.EliteStocksTvInputService" android:exported="true" android:label="EliteStocks TV+ Live Channels" android:permission="android.permission.BIND_TV_INPUT">

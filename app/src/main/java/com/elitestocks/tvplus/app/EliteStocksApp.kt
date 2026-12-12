@@ -72,6 +72,8 @@ class EliteStocksApp : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        com.elitestocks.tvplus.app.diagnostics.CrashReportStore.install(this)
+        com.elitestocks.tvplus.app.diagnostics.AnrWatchdog.start(this)
         runtimeDiagnosticsManager.start()
         applicationScope.launch {
             databaseStartupCoordinator.state
