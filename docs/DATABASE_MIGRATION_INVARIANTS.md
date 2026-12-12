@@ -3,7 +3,7 @@
 Every schema change must satisfy this checklist before the database version is advanced:
 
 - Add exactly one adjacent migration to the appropriate version-group file and keep the registry contiguous.
-- Export and commit the new Room schema JSON; its version must equal `STREAM_VAULT_DATABASE_VERSION`.
+- Export and commit the new Room schema JSON; its version must equal `ELITESTOCKS_DATABASE_VERSION`.
 - Preserve provider identity, encrypted typed configuration, configuration generation, and active-source references.
 - Preserve foreign keys and indexes for catalog, EPG assignment, recording, history, backup/workflow, and plugin ownership tables.
 - Backfills must be deterministic, idempotent within the transaction, and explicit about defaults and nullability.
@@ -16,5 +16,5 @@ Every schema change must satisfy this checklist before the database version is a
 
 - Current schema: v75.
 - Exported historical origins: v1 and v3-v74; v2 has no committed Room schema export.
-- `StreamVaultDatabaseMigrationTest` validates all exported origins to v75 plus populated direct/multi-hop preservation fixtures.
+- `EliteStocksDatabaseMigrationTest` validates all exported origins to v75 plus populated direct/multi-hop preservation fixtures.
 - Device result (2026-08-13): 37/37 passed on `Television_1080p(AVD) - 16`.

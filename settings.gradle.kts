@@ -14,7 +14,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "StreamVault"
+rootProject.name = "EliteStocksTVPlus"
 
 include(":app")
 include(":domain")

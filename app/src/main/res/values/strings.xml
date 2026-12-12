@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">EliteStocks TV</string>
+    <string name="app_name">EliteStocks TV+</string>
 
     
     <string name="nav_home">Home</string>
@@ -131,13 +131,6 @@
     <string name="dashboard_provider_no_expiry">No expiry reported</string>
     <string name="dashboard_warning_title">Provider Needs Attention</string>
     <string name="dashboard_warning_review">Open Provider Details</string>
-    <string name="dashboard_update_title">EliteStocks TV %1$s is available</string>
-    <string name="dashboard_update_available">A newer app release is cached and ready to review from Settings.</string>
-    <string name="dashboard_update_install_ready">The latest update has already been downloaded. Open the installer to finish.</string>
-    <string name="dashboard_update_install_permission_required">The update is downloaded. Allow installs from EliteStocks TV, then retry installation.</string>
-    <string name="dashboard_update_open_settings">Open Updates</string>
-    <string name="dashboard_update_open_installer">Install Update</string>
-    <string name="dashboard_update_allow_installs">Allow Installs</string>
     <string name="dashboard_updated_series_badge">Updated series</string>
     <string name="dashboard_stat_live">%1$d live</string>
     <string name="dashboard_stat_favorites">%1$d favorites</string>
@@ -642,7 +635,7 @@
     <string name="settings_about_subtitle">Version, build, and support details for this installation.</string>
     <string name="settings_app_version">App Version</string>
     <string name="settings_build">Build</string>
-    <string name="settings_build_desc">EliteStocks TV for Android TV</string>
+    <string name="settings_build_desc">EliteStocks TV+ for Android TV</string>
     <string name="settings_build_verification">Build Verification</string>
     <string name="settings_build_verification_official">Official build</string>
     <string name="settings_build_verification_unofficial">Unofficial build</string>
@@ -652,39 +645,11 @@
     <string name="settings_developed_by">Developed by</string>
     <string name="settings_developer_name">EliteStocks</string>
     <string name="settings_github">GitHub</string>
-    <string name="settings_github_url">https://github.com/Davidona</string>
+    <string name="settings_github_url"></string>
     <string name="settings_donate">Support on Ko-fi</string>
-    <string name="settings_donate_url">https://ko-fi.com/davidona</string>
+    <string name="settings_donate_url"></string>
     <string name="settings_updates_title">Updates</string>
-    <string name="settings_updates_subtitle">Check GitHub Releases for newer EliteStocks TV versions without leaving the app.</string>
-    <string name="settings_update_auto_check">Automatically check for updates</string>
-    <string name="settings_update_auto_download">Automatically download updates</string>
-    <string name="settings_update_latest_release">Latest release</string>
-    <string name="settings_update_status">Update status</string>
-    <string name="settings_update_last_checked">Last checked</string>
-    <string name="settings_update_check_now">Check for updates</string>
-    <string name="settings_update_check_action">Check now</string>
-    <string name="settings_update_checking">Checking...</string>
-    <string name="settings_update_download">Update package</string>
-    <string name="settings_update_download_action">Download update</string>
-    <string name="settings_update_download_in_progress">Downloading...</string>
-    <string name="settings_update_download_started">Update download started. Install will be available when it finishes.</string>
-    <string name="settings_update_download_unavailable">No downloadable update package is available for this release.</string>
-    <string name="settings_update_install_action">Install update</string>
-    <string name="settings_update_install_permission_action">Allow installs, then retry</string>
-    <string name="settings_update_install_started">Opening the package installer.</string>
-    <string name="settings_update_view_release">Open latest release</string>
-    <string name="settings_update_release_notes">Release page</string>
-    <string name="settings_update_error">Update check</string>
-    <string name="settings_update_not_checked">Not checked yet</string>
-    <string name="settings_update_status_available">Update available</string>
-    <string name="settings_update_status_current">Up to date</string>
-    <string name="settings_update_status_check_failed">Last check failed</string>
-    <string name="settings_update_status_downloading">Downloading update</string>
-    <string name="settings_update_status_ready_to_install">Ready to install</string>
-    <string name="settings_update_status_permission_required">Install permission required</string>
-    <string name="settings_update_available_message">EliteStocks TV %1$s is available.</string>
-    <string name="settings_update_current_message">You already have the latest EliteStocks TV release.</string>
+    <string name="settings_updates_subtitle">Check GitHub Releases for newer EliteStocks TV+ versions without leaving the app.</string>
     <string name="settings_syncing">Syncing data, please wait...</string>
     <string name="settings_syncing_title">Syncing data...</string>
     <string name="settings_syncing_subtitle">Please wait while your playlist is imported.</string>
@@ -748,33 +713,9 @@
     <string name="settings_system_default">System Default</string>
     <string name="settings_select_language">Select Language</string>
 
-    <string name="settings_backup_restore">Backup &amp; Restore</string>
-    <string name="settings_backup_subtitle">Export or import favorites, groups, and preferences.</string>
-    <string name="settings_backup_data">Export Data</string>
-    <string name="settings_backup_share_data">Share Backup</string>
-    <string name="settings_backup_share_subtitle">Send a backup file to a TV file manager or another app.</string>
-    <string name="settings_backup_share_prepare_failed">Could not prepare the backup file.</string>
-    <string name="settings_backup_usb_data">Export to USB</string>
-    <string name="settings_backup_usb_subtitle">Save a backup to the connected USB drive.</string>
     <string name="settings_restore_usb_data">Import from USB</string>
     <string name="settings_restore_usb_subtitle">Restore a backup from the connected USB drive.</string>
-    <string name="settings_backup_usb_failed">Could not write the backup to the USB drive.</string>
-    <string name="settings_backup_share_failed">No app could receive the backup file.</string>
-    <string name="settings_backup_choose_file_title">Choose a backup file</string>
-    <string name="settings_backup_no_files_in_folder">No backup files (.json) found in that folder.</string>
-    <string name="settings_backup_no_local_files">No local EliteStocks TV backups found. Export one first or open a backup file with EliteStocks TV.</string>
     <string name="settings_backup_folder_picker_unavailable">No folder picker is available on this device.</string>
-    <string name="settings_backup_folder_create_failed">Could not create the backup file in that folder.</string>
-    <string name="settings_backup_folder_read_failed">Could not read that folder.</string>
-    <string name="settings_backup_picker_free_saved">Backup saved locally. On supported TVs it is in Downloads/EliteStocks TV; open it with a file manager.</string>
-    <string name="settings_backup_picker_free_failed">Could not save the backup without a file picker.</string>
-    <string name="settings_manage_local_backups">Manage local backups</string>
-    <string name="settings_manage_local_backups_subtitle">Review and delete backups created by EliteStocks TV.</string>
-    <string name="settings_backup_no_managed_files">No EliteStocks TV-created local backups found.</string>
-    <string name="settings_backup_delete_title">Delete backup?</string>
-    <string name="settings_backup_delete_body">Delete “%1$s” permanently?</string>
-    <string name="settings_backup_deleted">Local backup deleted.</string>
-    <string name="settings_backup_delete_failed">Could not delete that backup file.</string>
     <string name="settings_crash_reports_title">Crash Reports</string>
     <string name="settings_crash_reports_subtitle">Fatal crashes are saved locally only when the app is already crashing. You can review or share the latest report.</string>
     <string name="settings_crash_report_latest">Latest crash</string>
@@ -790,25 +731,7 @@
     <string name="settings_crash_report_delete_value">Remove saved report</string>
     <string name="settings_crash_report_deleted">Crash report deleted.</string>
     <string name="settings_crash_report_delete_failed">Could not delete crash report.</string>
-    <string name="settings_restore_data">Import Data</string>
-    <string name="settings_restore_subtitle">Choose a backup file, or open a backup with EliteStocks TV from a file manager.</string>
-    <string name="settings_backup_preview_title">Review Backup Import</string>
-    <string name="settings_backup_preview_subtitle">Backup version %1$d detected. Choose what to import before making changes.</string>
-    <string name="settings_backup_preview_scroll_hint">Use ↑/↓ on the remote to scroll</string>
-    <string name="settings_backup_conflict_strategy">Conflict strategy</string>
-    <string name="settings_backup_keep_existing">Keep Existing</string>
-    <string name="settings_backup_replace_existing">Replace Existing</string>
-    <string name="settings_backup_import_sections">Import sections</string>
-    <string name="settings_backup_import_confirm">Import Backup</string>
-    <string name="settings_backup_section_preferences">Preferences</string>
-    <string name="settings_backup_section_providers">Providers</string>
-    <string name="settings_backup_section_saved">Saved Library</string>
-    <string name="settings_backup_section_history">Playback History</string>
-    <string name="settings_backup_section_multiview">Split Screen Presets</string>
-    <string name="settings_backup_section_recordings">Recording Schedules</string>
-    <string name="settings_backup_conflict_count">%1$d conflicts</string>
-    <string name="settings_backup_no_conflicts">No conflicts</string>
-    <string name="settings_backup_item_count">%1$d items</string>
+    <string name="settings_restore_subtitle">Choose a backup file, or open a backup with EliteStocks TV+ from a file manager.</string>
     <string name="settings_provider_warnings">Warnings: %1$s</string>
     <string name="settings_provider_diagnostics_title">Provider Diagnostics</string>
     <string name="settings_diagnostic_live">Live</string>
@@ -1051,7 +974,7 @@
     <string name="a11y_channel_with_number">Channel %1$d, %2$s</string>
 
     
-    <string name="setup_title_streamvault">EliteStocks TV</string>
+    <string name="setup_title_elitestocks">EliteStocks TV+</string>
     <string name="setup_provider_title">Add a provider</string>
     <string name="setup_edit_provider">Edit Provider</string>
     <string name="setup_update_desc">Update your IPTV provider details</string>
@@ -1067,7 +990,6 @@
     <string name="setup_info_m3u_body">Use a playlist link or import a local file.</string>
     <string name="setup_info_manage_title">You can manage providers later</string>
     <string name="setup_info_manage_body">Refresh, edit, or replace it later from Settings.</string>
-    <string name="setup_import_backup">Import Backup</string>
     <string name="badge_beta">Beta</string>
     <string name="setup_xtream">Xtream Codes</string>
     <string name="setup_stalker">Stalker</string>
@@ -1353,8 +1275,8 @@
     <string name="epg_recording_conflict_cancel">Cancel</string>
     <string name="epg_program_reminder_cancel">Cancel Reminder</string>
     <string name="epg_program_reminder_loading">Updating Reminder...</string>
-    <string name="notification_permission_reminder_required">Enable notifications for EliteStocks TV to receive program reminders.</string>
-    <string name="notification_permission_recording_alert_required">Enable notifications for EliteStocks TV to receive recording failure alerts.</string>
+    <string name="notification_permission_reminder_required">Enable notifications for EliteStocks TV+ to receive program reminders.</string>
+    <string name="notification_permission_recording_alert_required">Enable notifications for EliteStocks TV+ to receive recording failure alerts.</string>
     <string name="epg_hero_no_schedule_hint">This channel has no guide entries in the current window.</string>
     <string name="epg_hero_no_program_description">Program details are limited for this entry.</string>
     <string name="epg_filter_label">Guide Filter</string>
@@ -1708,46 +1630,23 @@
     <string name="settings_history_cleared">Watch history and recents cleared</string>
     <string name="settings_pin_changed">PIN saved successfully</string>
     <string name="home_reorder_channels">Reorder Channels</string>
-    <string name="tv_input_setup_scanning_title">Scanning EliteStocks TV channels</string>
+    <string name="tv_input_setup_scanning_title">Scanning EliteStocks TV+ channels</string>
     <string name="tv_input_setup_success_title">Live TV is ready</string>
     <string name="tv_input_setup_no_provider_title">No IPTV provider configured</string>
     <string name="tv_input_setup_error_title">Auto scan failed</string>
     <string name="tv_input_setup_idle_title">Preparing Live TV integration</string>
-    <string name="tv_input_setup_scanning_body">EliteStocks TV is syncing your active provider into Android TV Live TV.</string>
+    <string name="tv_input_setup_scanning_body">EliteStocks TV+ is syncing your active provider into Android TV Live TV.</string>
     <string name="tv_input_setup_success_body">Your channels were synced successfully.</string>
-    <string name="tv_input_setup_no_provider_body">Add at least one IPTV provider in EliteStocks TV, then return here to scan channels into Android TV Live TV.</string>
+    <string name="tv_input_setup_no_provider_body">Add at least one IPTV provider in EliteStocks TV+, then return here to scan channels into Android TV Live TV.</string>
     <string name="tv_input_setup_error_body">The TV input sync did not complete.</string>
     <string name="tv_input_setup_idle_body">Please wait.</string>
     <string name="tv_input_setup_source_format">Source: %1$s</string>
-    <string name="tv_input_setup_open_setup">Open EliteStocks TV Setup</string>
+    <string name="tv_input_setup_open_setup">Open EliteStocks TV+ Setup</string>
     <string name="tv_input_setup_try_scan_again">Try Auto Scan Again</string>
     <string name="tv_input_setup_retry_scan">Retry Auto Scan</string>
-    <string name="tv_input_setup_success_hint">Android TV Live TV can now open your EliteStocks TV channels.</string>
+    <string name="tv_input_setup_success_hint">Android TV Live TV can now open your EliteStocks TV+ channels.</string>
 
     <!-- M2: Google Drive backup sync -->
-    <string name="settings_drive_section_title">Google Drive backup</string>
-    <string name="settings_drive_section_subtitle">Push and pull your EliteStocks TV configuration to a private Drive folder.</string>
-    <string name="settings_drive_signin">Sign in to Google Drive</string>
-    <string name="settings_drive_signin_description">Connect a Google account to enable cloud backup.</string>
-    <string name="settings_drive_signout">Sign out</string>
-    <string name="settings_drive_push">Send to Drive</string>
-    <string name="settings_drive_push_subtitle">Upload the current configuration to your Drive backup.</string>
-    <string name="settings_drive_pull">Restore from Drive</string>
-    <string name="settings_drive_pull_subtitle">Choose a Drive backup and preview the import.</string>
-    <string name="settings_drive_choose_backup_title">Choose a Drive backup</string>
-    <string name="settings_drive_choose_backup_subtitle">Select a saved snapshot to preview and restore.</string>
-    <string name="settings_drive_cancel_backup_choice">Cancel backup choice</string>
-    <string name="settings_drive_cancel_backup_choice_subtitle">Return to the Drive backup actions.</string>
-    <string name="settings_drive_unknown_backup_date">Date unavailable</string>
-    <string name="settings_drive_backup_size_unknown">Size unavailable</string>
-    <string name="settings_manage_drive_backups">Manage Drive backups</string>
-    <string name="settings_manage_drive_backups_subtitle">Review or delete saved Drive snapshots.</string>
-    <string name="settings_drive_manage_title">Saved Drive backups</string>
-    <string name="settings_drive_manage_subtitle">Delete only snapshots you no longer need.</string>
-    <string name="settings_drive_last_push">Pushed: %1$s</string>
-    <string name="settings_drive_last_pull">Pulled: %1$s</string>
-    <string name="settings_drive_never_synced">Never synced yet</string>
-    <string name="setup_import_from_drive">Import from Drive</string>
 
     <!-- Download feature -->
     <string name="download_button_label">Download</string>

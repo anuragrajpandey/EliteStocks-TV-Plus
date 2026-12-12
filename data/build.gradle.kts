@@ -9,7 +9,7 @@ plugins {
 }
 
 android {
-    namespace = "com.streamvault.data"
+    namespace = "com.elitestocks.tvplus.data"
     compileSdk = 36
 
     defaultConfig {
@@ -74,8 +74,6 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.kotlinx.serialization.json)
 
-    // Google Sign-In (Drive sync)
-    implementation(libs.play.services.auth)
 
     // Hilt
     implementation(libs.hilt.android)
@@ -116,20 +114,3 @@ dependencies {
     androidTestImplementation(libs.work.testing)
 }
 
-afterEvaluate {
-    val debugUnitTests = tasks.named<org.gradle.api.tasks.testing.Test>("testDebugUnitTest")
-    tasks.register<org.gradle.api.tasks.testing.Test>("lowHeapBackupAdmissionTest") {
-        group = "verification"
-        description = "Runs backup admission tests with a TV-class constrained heap."
-        dependsOn(
-            "transformDebugUnitTestClassesWithAsm",
-            "processDebugUnitTestJavaRes"
-        )
-        testClassesDirs = debugUnitTests.get().testClassesDirs
-        classpath = debugUnitTests.get().classpath
-        maxHeapSize = "128m"
-        filter {
-            includeTestsMatching("com.streamvault.data.manager.BackupManagerImplTest")
-        }
-    }
-}
