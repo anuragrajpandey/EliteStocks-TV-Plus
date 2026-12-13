@@ -235,6 +235,45 @@ fun PlayerScreen(
     val channelInfoFocusRequester = remember { FocusRequester() }
     val layoutDirection = LocalLayoutDirection.current
     val isRtl = layoutDirection == LayoutDirection.Rtl
+
+    // Remote Left/Right skipping for Movies and Shows: 10s taps, faster when repeated or held.
+    var lastRemoteSeekAt by remember { mutableStateOf(0L) }
+    var remoteSeekStreak by remember { mutableStateOf(0) }
+    var remoteSeekDeltaSec by remember { mutableStateOf(0) }
+    var seekHud by remember { mutableStateOf<com.elitestocks.tvplus.app.ui.screens.player.overlay.PlayerSeekHudState?>(null) }
+    fun remoteSeek(forward: Boolean, repeatCount: Int) {
+        val now = android.os.SystemClock.uptimeMillis()
+        val sinceLast = now - lastRemoteSeekAt
+        if (repeatCount > 0 && sinceLast < 220L) return
+        remoteSeekStreak = if (sinceLast < 700L) remoteSeekStreak + 1 else 0
+        if (sinceLast >= 1200L) remoteSeekDeltaSec = 0
+        lastRemoteSeekAt = now
+        val stepSec = when {
+            remoteSeekStreak < 3 -> 10
+            remoteSeekStreak < 8 -> 30
+            else -> 60
+        }
+        val signedSec = if (forward) stepSec else -stepSec
+        remoteSeekDeltaSec += signedSec
+        val durationMs = playerEngine.duration.value.coerceAtLeast(0L)
+        val previousTarget = seekHud?.takeIf { sinceLast < 1200L }?.targetMs
+        val base = previousTarget ?: playerEngine.currentPosition.value
+        val rawTarget = base + signedSec * 1000L
+        val target = if (durationMs > 0L) rawTarget.coerceIn(0L, durationMs) else rawTarget.coerceAtLeast(0L)
+        if (forward) viewModel.seekForwardBy(stepSec * 1000L) else viewModel.seekBackwardBy(stepSec * 1000L)
+        seekHud = com.elitestocks.tvplus.app.ui.screens.player.overlay.PlayerSeekHudState(
+            deltaSeconds = remoteSeekDeltaSec,
+            targetMs = target,
+            durationMs = durationMs,
+            token = now
+        )
+    }
+    LaunchedEffect(seekHud?.token) {
+        if (seekHud != null) {
+            delay(1_100L)
+            seekHud = null
+        }
+    }
     val currentPictureInPictureMode = false
     val enterPictureInPicture: () -> Unit = {}
 
@@ -716,7 +755,7 @@ fun PlayerScreen(
                                 if (isRtl) viewModel.openEpgOverlay() else viewModel.openChannelListOverlay()
                                 true
                             } else if (!showChannelListOverlay && !showCategoryListOverlay && !showEpgOverlay && !showChannelInfoOverlay) {
-                                if (isRtl) viewModel.seekForward() else viewModel.seekBackward()
+                                remoteSeek(forward = isRtl, repeatCount = event.nativeKeyEvent.repeatCount)
                                 true
                             } else {
                                 false
@@ -731,7 +770,7 @@ fun PlayerScreen(
                                 if (isRtl) viewModel.openChannelListOverlay() else viewModel.openEpgOverlay()
                                 true
                             } else if (!showChannelListOverlay && !showEpgOverlay && !showChannelInfoOverlay) {
-                                if (isRtl) viewModel.seekBackward() else viewModel.seekForward()
+                                remoteSeek(forward = !isRtl, repeatCount = event.nativeKeyEvent.repeatCount)
                                 true
                             } else {
                                 false
@@ -873,6 +912,14 @@ fun PlayerScreen(
             resizeMode = aspectRatio.toPlayerSurfaceResizeMode(),
             surfaceType = renderSurfaceType,
             modifier = Modifier.fillMaxSize()
+        )
+
+        // Skip indicator for remote Left/Right (Movies and Shows)
+        com.elitestocks.tvplus.app.ui.screens.player.overlay.PlayerSeekHud(
+            state = seekHud,
+            modifier = Modifier
+                .align(androidx.compose.ui.Alignment.BottomCenter)
+                .padding(bottom = 64.dp)
         )
 
         // Buffering indicator

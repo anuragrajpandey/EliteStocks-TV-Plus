@@ -19,6 +19,17 @@ fun PlayerViewModel.seekBackward() {
     playerEngine.seekBackward()
 }
 
+/** Remote skip with an explicit step (used for accelerated Left/Right skipping). */
+fun PlayerViewModel.seekForwardBy(ms: Long) {
+    notifyUserActivity()
+    playerEngine.seekForward(ms)
+}
+
+fun PlayerViewModel.seekBackwardBy(ms: Long) {
+    notifyUserActivity()
+    playerEngine.seekBackward(ms)
+}
+
 fun PlayerViewModel.seekToLiveEdge() {
     notifyUserActivity()
     playerEngine.seekToLiveEdge()
