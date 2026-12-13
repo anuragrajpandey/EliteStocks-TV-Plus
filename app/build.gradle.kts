@@ -49,6 +49,11 @@ fun computeOfficialSigningCertSha256(): String {
 
 val officialSigningCertSha256 = computeOfficialSigningCertSha256()
 
+// Defaults used for local builds. The CI workflow can override both (appVersionCode / appVersionName)
+// so every Google Play upload gets a higher versionCode without editing this file.
+val appVersionCodeDefault = 19
+val appVersionNameDefault = "1.0.17.1"
+
 android {
     namespace = "com.elitestocks.tvplus.app"
     compileSdk = 36
@@ -57,8 +62,8 @@ android {
         applicationId = "com.elitestocks.tvplus.app"
         minSdk = 25
         targetSdk = 36
-        versionCode = 19
-        versionName = "1.0.17.1"
+        versionCode = providers.gradleProperty("appVersionCode").orNull?.toIntOrNull() ?: appVersionCodeDefault
+        versionName = providers.gradleProperty("appVersionName").orNull?.takeIf { it.isNotBlank() } ?: appVersionNameDefault
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         providers.gradleProperty("compatApi").orNull?.let { expectedApi ->
             testInstrumentationRunnerArguments["expected_api"] = expectedApi

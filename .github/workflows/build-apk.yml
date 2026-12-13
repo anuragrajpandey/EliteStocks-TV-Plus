@@ -1,18 +1,42 @@
-name: Build EliteStocks TV+ APK
+name: Build EliteStocks TV+ (APK / AAB)
 
 # Manual only. Nothing in this repository runs automatically.
-# Run it from: GitHub -> Actions -> "Build EliteStocks TV+ APK" -> Run workflow
+# Run it from: GitHub -> Actions -> "Build EliteStocks TV+ (APK / AAB)" -> Run workflow
 on:
   workflow_dispatch:
     inputs:
+      output:
+        description: "What to build: apk (sideload/testing), aab (Google Play), or both"
+        required: true
+        default: apk
+        type: choice
+        options:
+          - apk
+          - aab
+          - both
       build_type:
-        description: "APK type (release = optimized and smooth, debug = faster to build)"
+        description: "release (optimized, required for Google Play) or debug (APK only, for diagnostics)"
         required: true
         default: release
         type: choice
         options:
           - release
           - debug
+      version_code:
+        description: "Optional versionCode override. Google Play needs a HIGHER number on every upload. Empty = value from app/build.gradle.kts"
+        required: false
+        default: ""
+        type: string
+      version_name:
+        description: "Optional versionName override (for example 1.0.0). Empty = value from app/build.gradle.kts"
+        required: false
+        default: ""
+        type: string
+      use_test_keystore:
+        description: "TEST ONLY: sign with a throwaway key to check the AAB builds. The result is NOT accepted by Google Play"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -23,21 +47,60 @@ concurrency:
 
 jobs:
   build:
-    name: Build ${{ inputs.build_type }} APK
+    name: Build ${{ inputs.output }} (${{ inputs.build_type }})
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
+
+    env:
+      OUTPUT: ${{ inputs.output }}
+      BUILD_TYPE: ${{ inputs.build_type }}
+      VERSION_CODE: ${{ inputs.version_code }}
+      VERSION_NAME: ${{ inputs.version_name }}
+      USE_TEST_KEYSTORE: ${{ inputs.use_test_keystore }}
 
     steps:
       - name: Check out code
         uses: actions/checkout@v4
 
+      - name: Validate inputs and signing secrets
+        shell: bash
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "$VERSION_CODE" ] && ! [[ "$VERSION_CODE" =~ ^[0-9]+$ ]]; then
+            echo "::error::version_code must be a whole number (got '$VERSION_CODE')."; exit 1
+          fi
+          if [ "$OUTPUT" != "apk" ] && [ "$BUILD_TYPE" != "release" ]; then
+            echo "::error::An AAB for Google Play must be a release build. Set build_type to release."; exit 1
+          fi
+          if [ "$OUTPUT" != "apk" ] && [ "$USE_TEST_KEYSTORE" != "true" ]; then
+            missing=0
+            for name in RELEASE_KEYSTORE_BASE64 RELEASE_STORE_PASSWORD RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD; do
+              if [ -z "${!name}" ]; then
+                echo "::error::Missing repository secret $name. Google Play requires an AAB signed with your upload key. Add the four RELEASE_* secrets (Settings > Secrets and variables > Actions), or tick use_test_keystore to only test the build."
+                missing=1
+              fi
+            done
+            if [ "$missing" -ne 0 ]; then exit 1; fi
+          fi
+          echo "Inputs OK: output=$OUTPUT build_type=$BUILD_TYPE test_keystore=$USE_TEST_KEYSTORE"
+
       - name: Read app version
         id: app_version
         shell: bash
         run: |
-          VERSION_NAME=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -n 1)
-          if [ -z "$VERSION_NAME" ]; then echo "Could not read versionName"; exit 1; fi
-          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          DEFAULT_NAME=$(sed -n 's/.*appVersionNameDefault = "\(.*\)".*/\1/p' app/build.gradle.kts | head -n 1)
+          DEFAULT_CODE=$(sed -n 's/.*appVersionCodeDefault = \([0-9][0-9]*\).*/\1/p' app/build.gradle.kts | head -n 1)
+          NAME="${VERSION_NAME:-$DEFAULT_NAME}"
+          CODE="${VERSION_CODE:-$DEFAULT_CODE}"
+          if [ -z "$NAME" ] || [ -z "$CODE" ]; then echo "Could not read the app version"; exit 1; fi
+          echo "version_name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "version_code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "Building version $NAME (code $CODE)"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -48,7 +111,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Prepare optional release signing
+      - name: Prepare release signing
         if: ${{ inputs.build_type == 'release' }}
         shell: bash
         env:
@@ -57,16 +120,22 @@ jobs:
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
-          if [ -n "$RELEASE_KEYSTORE_BASE64" ] && [ -n "$RELEASE_STORE_PASSWORD" ] && [ -n "$RELEASE_KEY_ALIAS" ] && [ -n "$RELEASE_KEY_PASSWORD" ]; then
-            mkdir -p keystore
+          set -euo pipefail
+          mkdir -p keystore
+          if [ "$USE_TEST_KEYSTORE" = "true" ]; then
+            keytool -genkeypair -keystore keystore/release.jks -storetype JKS -storepass testpass123 -keypass testpass123 \
+              -alias testkey -keyalg RSA -keysize 2048 -validity 3650 -dname 'CN=EliteStocks TEST ONLY,O=Test,C=US'
+            printf '%s\n' 'storeFile=keystore/release.jks' 'storePassword=testpass123' 'keyAlias=testkey' 'keyPassword=testpass123' > keystore.properties
+            echo "::warning::Using a THROWAWAY test keystore. This build is NOT valid for Google Play."
+          elif [ -n "$RELEASE_KEYSTORE_BASE64" ] && [ -n "$RELEASE_STORE_PASSWORD" ] && [ -n "$RELEASE_KEY_ALIAS" ] && [ -n "$RELEASE_KEY_PASSWORD" ]; then
             echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > keystore/release.jks
             printf '%s\n' 'storeFile=keystore/release.jks' "storePassword=$RELEASE_STORE_PASSWORD" "keyAlias=$RELEASE_KEY_ALIAS" "keyPassword=$RELEASE_KEY_PASSWORD" > keystore.properties
             echo "Using your release keystore from repository secrets."
           else
-            echo "No release keystore secrets found. The APK will be signed with a CI debug key."
+            echo "No release keystore secrets found. The APK will be signed with a CI debug key (fine for sideloading)."
           fi
 
-      - name: Restore CI signing key cache
+      - name: Restore CI debug key cache
         uses: actions/cache@v4
         with:
           path: ~/.android/debug.keystore
@@ -75,12 +144,20 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Build APK
+      - name: Build
         shell: bash
         run: |
           set -o pipefail
-          if [ "${{ inputs.build_type }}" = "debug" ]; then TASK=":app:assembleDebug"; else TASK=":app:assembleRelease"; fi
-          ./gradlew --console=plain --stacktrace "$TASK" 2>&1 | tee build.log
+          TASKS=""
+          if [ "$BUILD_TYPE" = "debug" ]; then
+            TASKS=":app:assembleDebug"
+          else
+            if [ "$OUTPUT" = "apk" ] || [ "$OUTPUT" = "both" ]; then TASKS="$TASKS :app:assembleRelease"; fi
+            if [ "$OUTPUT" = "aab" ] || [ "$OUTPUT" = "both" ]; then TASKS="$TASKS :app:bundleRelease"; fi
+          fi
+          PROPS="-PappVersionCode=${{ steps.app_version.outputs.version_code }} -PappVersionName=${{ steps.app_version.outputs.version_name }}"
+          echo "Running: ./gradlew $PROPS $TASKS"
+          ./gradlew --console=plain --stacktrace $PROPS $TASKS 2>&1 | tee build.log
 
       - name: Report build errors
         if: failure()
@@ -93,16 +170,18 @@ jobs:
             cp errors.txt "$GITHUB_STEP_SUMMARY" || true
           fi
 
-      - name: Sign and verify APK
+      - name: Package and verify APK
+        if: ${{ inputs.output != 'aab' }}
         shell: bash
         run: |
           set -euo pipefail
-          TYPE="${{ inputs.build_type }}"
+          TYPE="$BUILD_TYPE"
           APK_PATH=$(find "app/build/outputs/apk/$TYPE" -maxdepth 1 -name '*.apk' | head -n 1)
           test -n "$APK_PATH"
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
           test -n "$APKSIGNER"
-          if ! unzip -l "$APK_PATH" | grep -qE 'META-INF/[^/]+\.(RSA|DSA|EC|SF)$'; then
+          # Only sign when Gradle left the APK unsigned (no release keystore). Never overwrite a real signature.
+          if ! "$APKSIGNER" verify "$APK_PATH" >/dev/null 2>&1; then
             DEBUG_KEYSTORE="$HOME/.android/debug.keystore"
             mkdir -p "$HOME/.android"
             if [ ! -f "$DEBUG_KEYSTORE" ]; then
@@ -113,21 +192,61 @@ jobs:
             "$APKSIGNER" sign --ks "$DEBUG_KEYSTORE" --ks-pass pass:android --key-pass pass:android \
               --ks-key-alias androiddebugkey "$APK_PATH"
           fi
-          "$APKSIGNER" verify --verbose "$APK_PATH"
+          "$APKSIGNER" verify --verbose --print-certs "$APK_PATH" | head -n 12
           mkdir -p dist
-          cp "$APK_PATH" "dist/EliteStocks-TV-Plus-${{ steps.app_version.outputs.version_name }}-$TYPE.apk"
+          SUFFIX=""
+          if [ "$USE_TEST_KEYSTORE" = "true" ]; then SUFFIX="-TEST-ONLY"; fi
+          cp "$APK_PATH" "dist/EliteStocks-TV-Plus-${{ steps.app_version.outputs.version_name }}-${{ steps.app_version.outputs.version_code }}-$TYPE$SUFFIX.apk"
+
+      - name: Package and verify AAB
+        if: ${{ inputs.output != 'apk' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          AAB_PATH=$(find app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' | head -n 1)
+          test -n "$AAB_PATH"
+          echo "Verifying AAB signature..."
+          jarsigner -verify "$AAB_PATH" | head -n 3
+          echo "Signing certificate (compare this with the upload key you registered in Play Console):"
+          keytool -printcert -jarfile "$AAB_PATH" | grep -E 'Owner|SHA1|SHA256|Valid from' | head -n 6
+          mkdir -p dist
+          SUFFIX=""
+          if [ "$USE_TEST_KEYSTORE" = "true" ]; then SUFFIX="-TEST-ONLY"; fi
+          cp "$AAB_PATH" "dist/EliteStocks-TV-Plus-${{ steps.app_version.outputs.version_name }}-${{ steps.app_version.outputs.version_code }}-release$SUFFIX.aab"
+          # R8 mapping file: upload to Play Console (App bundle explorer > Downloads) to de-obfuscate crash reports.
+          if [ -f app/build/outputs/mapping/release/mapping.txt ]; then
+            mkdir -p mapping
+            cp app/build/outputs/mapping/release/mapping.txt mapping/mapping.txt
+          fi
 
       - name: Upload APK
+        if: ${{ inputs.output != 'aab' }}
         uses: actions/upload-artifact@v4
         with:
           name: EliteStocks-TV-Plus-${{ inputs.build_type }}-apk
           path: dist/*.apk
           if-no-files-found: error
 
+      - name: Upload AAB (Google Play)
+        if: ${{ inputs.output != 'apk' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: EliteStocks-TV-Plus-release-aab
+          path: dist/*.aab
+          if-no-files-found: error
+
+      - name: Upload R8 mapping file
+        if: ${{ inputs.output != 'apk' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: EliteStocks-TV-Plus-mapping
+          path: mapping/mapping.txt
+          if-no-files-found: warn
+
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: build-log-${{ inputs.build_type }}
+          name: build-log-${{ inputs.output }}-${{ inputs.build_type }}
           path: build.log
           if-no-files-found: warn
