@@ -88,6 +88,23 @@ class LivePreviewHandoffManager @Inject constructor() {
         return current
     }
 
+    /**
+     * Stops and releases every engine this manager is holding (pending fullscreen or reverse
+     * handoff). Called when the user leaves Live TV so no channel keeps playing in the background.
+     */
+    fun releaseAll() {
+        pendingReleaseJob?.cancel()
+        pendingReverseReleaseJob?.cancel()
+        val forward = session
+        val reverse = _reverseSessionFlow.value
+        session = null
+        _reverseSessionFlow.value = null
+        listOfNotNull(forward?.engine, reverse?.engine).distinct().forEach { engine ->
+            runCatching { engine.stop() }
+            runCatching { engine.release() }
+        }
+    }
+
     fun clear(engine: PlayerEngine?) {
         val current = session ?: return
         if (engine != null && current.engine !== engine) return

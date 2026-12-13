@@ -482,7 +482,7 @@ private fun PlayerTopBar(
 
                 TvClickableSurface(
                     onClick = onClose,
-                    shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
+                    shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = Color.White.copy(alpha = 0.12f),
                         focusedContainerColor = Primary.copy(alpha = 0.9f)
@@ -560,8 +560,9 @@ private fun PlayerBottomBar(
     onOpenExternalPlayer: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isVod = contentType != "LIVE" || isCatchUpPlayback
-    val bottomBarWidthFraction = if (isVod) 0.78f else 1f
+    // Live TV shares the Movies/Shows bar layout so every player looks the same.
+    val isVod = true
+    val bottomBarWidthFraction = 0.78f
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -585,7 +586,7 @@ private fun PlayerBottomBar(
                 Modifier.fillMaxWidth()
             },
             shape = RoundedCornerShape(if (isVod) 20.dp else 28.dp),
-            colors = SurfaceDefaults.colors(containerColor = Color(0xFF0C1624).copy(alpha = 0.92f))
+            colors = SurfaceDefaults.colors(containerColor = com.elitestocks.tvplus.app.ui.design.AppColors.SurfaceElevated.copy(alpha = 0.94f))
         ) {
             Column(
                 modifier = Modifier
@@ -802,89 +803,101 @@ private fun PlayerLiveInfo(
         add(PlayerActionSpec(stringResource(R.string.multiview_nav), onOpenSplitScreen))
     }
 
-    Row(verticalAlignment = Alignment.Top) {
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+    val liveTitle = currentProgram?.title ?: mediaTitle ?: currentChannelName.orEmpty()
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                PlayerMetaPill(
-                    text = if (showTimeshiftControls) {
-                        stringResource(R.string.player_live_rewind_badge)
-                    } else {
-                        stringResource(R.string.player_live_now)
-                    },
-                    accent = true
-                )
-                if (displayChannelNumber > 0) {
-                    PlayerMetaPill(text = stringResource(R.string.player_live_channel, displayChannelNumber))
-                }
-                if (canRestartProgram) {
-                    PlayerMetaPill(text = stringResource(R.string.player_archive_badge))
-                }
-                if (isMuted) {
-                    PlayerMetaPill(text = stringResource(R.string.player_muted_badge))
-                }
-                if (sleepTimerUiState.stopTimerActive) {
-                    PlayerMetaPill(text = stringResource(R.string.player_stop_timer_status, formatTimerRemaining(sleepTimerUiState.stopRemainingMs)))
-                }
-                if (sleepTimerUiState.idleTimerActive) {
-                    PlayerMetaPill(text = stringResource(R.string.player_idle_timer_status, formatTimerRemaining(sleepTimerUiState.idleRemainingMs)))
-                }
-                if (showTimeshiftControls) {
-                    PlayerMetaPill(
-                        text = if (timeshiftUiState.bufferedBehindLiveMs > 1_000L) {
-                            stringResource(
-                                R.string.player_live_offset,
-                                formatDuration(timeshiftUiState.bufferedBehindLiveMs)
-                            )
-                        } else {
-                            stringResource(R.string.player_live_ready)
-                        }
-                    )
-                }
-            }
-            Text(
-                text = currentProgram?.title ?: mediaTitle ?: currentChannelName.orEmpty(),
-                style = MaterialTheme.typography.headlineSmall,
-                color = Color.White,
-                maxLines = 1
+            PlayerMetaPill(
+                text = if (showTimeshiftControls) {
+                    stringResource(R.string.player_live_rewind_badge)
+                } else {
+                    stringResource(R.string.player_live_now)
+                },
+                accent = true
             )
             Text(
-                text = if (currentProgram != null) {
-                    if (displayChannelNumber > 0) {
-                        stringResource(R.string.channel_number_name_format, displayChannelNumber, currentChannelName.orEmpty())
-                    } else {
-                        currentChannelName.orEmpty()
-                    }
-                } else {
-                    stringResource(R.string.player_no_guide_data)
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                color = Color.White.copy(alpha = 0.68f)
+                text = liveTitle,
+                style = MaterialTheme.typography.titleMedium,
+                color = Color.White,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false)
             )
         }
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            if (displayChannelNumber > 0) {
+                PlayerMetaPill(text = stringResource(R.string.player_live_channel, displayChannelNumber))
+            }
+            if (canRestartProgram) {
+                PlayerMetaPill(text = stringResource(R.string.player_archive_badge))
+            }
+            if (isMuted) {
+                PlayerMetaPill(text = stringResource(R.string.player_muted_badge))
+            }
+            if (sleepTimerUiState.stopTimerActive) {
+                PlayerMetaPill(text = stringResource(R.string.player_stop_timer_status, formatTimerRemaining(sleepTimerUiState.stopRemainingMs)))
+            }
+            if (sleepTimerUiState.idleTimerActive) {
+                PlayerMetaPill(text = stringResource(R.string.player_idle_timer_status, formatTimerRemaining(sleepTimerUiState.idleRemainingMs)))
+            }
+            if (showTimeshiftControls) {
+                PlayerMetaPill(
+                    text = if (timeshiftUiState.bufferedBehindLiveMs > 1_000L) {
+                        stringResource(
+                            R.string.player_live_offset,
+                            formatDuration(timeshiftUiState.bufferedBehindLiveMs)
+                        )
+                    } else {
+                        stringResource(R.string.player_live_ready)
+                    }
+                )
+            }
+        }
+        Text(
+            text = if (currentProgram != null) {
+                if (displayChannelNumber > 0) {
+                    stringResource(R.string.channel_number_name_format, displayChannelNumber, currentChannelName.orEmpty())
+                } else {
+                    currentChannelName.orEmpty()
+                }
+            } else {
+                stringResource(R.string.player_no_guide_data)
+            },
+            style = MaterialTheme.typography.labelMedium,
+            color = Color.White.copy(alpha = 0.68f)
+        )
     }
 
     Spacer(modifier = Modifier.height(16.dp))
 
     if (showTimeshiftControls) {
-        LiveTimeshiftScrubber(
-            timeshiftUiState = timeshiftUiState,
-            isPlaying = isPlaying,
-            playButtonFocusRequester = playButtonFocusRequester,
-            quickActionsFocusRequester = quickActionsFocusRequester,
-            onTogglePlayPause = onTogglePlayPause,
-            onSeekBackward = onSeekBackward,
-            onSeekForward = onSeekForward,
-            onSeekToPosition = onSeekToPosition,
-            onSeekToLiveEdge = onSeekToLiveEdge,
-            onSetScrubbingMode = onSetScrubbingMode
-        )
-        Spacer(modifier = Modifier.height(16.dp))
+        Surface(
+            shape = RoundedCornerShape(18.dp),
+            colors = SurfaceDefaults.colors(containerColor = Color.White.copy(alpha = 0.055f))
+        ) {
+            Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+                LiveTimeshiftScrubber(
+                    timeshiftUiState = timeshiftUiState,
+                    isPlaying = isPlaying,
+                    playButtonFocusRequester = playButtonFocusRequester,
+                    quickActionsFocusRequester = quickActionsFocusRequester,
+                    onTogglePlayPause = onTogglePlayPause,
+                    onSeekBackward = onSeekBackward,
+                    onSeekForward = onSeekForward,
+                    onSeekToPosition = onSeekToPosition,
+                    onSeekToLiveEdge = onSeekToLiveEdge,
+                    onSetScrubbingMode = onSetScrubbingMode
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
     }
 
     val start = currentProgram?.startTime ?: 0L
@@ -892,30 +905,38 @@ private fun PlayerLiveInfo(
     if (start > 0 && end > 0) {
         val now = System.currentTimeMillis()
         val progress = (now - start).toFloat() / (end - start)
-        LinearProgressIndicator(
-            progress = { progress.coerceIn(0f, 1f) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(4.dp),
-            color = Primary,
-            trackColor = Color.White.copy(alpha = 0.2f)
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+        Surface(
+            shape = RoundedCornerShape(18.dp),
+            colors = SurfaceDefaults.colors(containerColor = Color.White.copy(alpha = 0.055f))
         ) {
-            Text(
-                text = timeFormat.format(Date(start)),
-                style = MaterialTheme.typography.labelSmall,
-                color = Color.White.copy(alpha = 0.5f)
-            )
-            Text(
-                text = timeFormat.format(Date(end)),
-                style = MaterialTheme.typography.labelSmall,
-                color = Color.White.copy(alpha = 0.5f)
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = timeFormat.format(Date(start)),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.White
+                )
+                LinearProgressIndicator(
+                    progress = { progress.coerceIn(0f, 1f) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = 12.dp)
+                        .height(4.dp),
+                    color = Primary,
+                    trackColor = Color.White.copy(alpha = 0.2f)
+                )
+                Text(
+                    text = timeFormat.format(Date(end)),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.White.copy(alpha = 0.75f)
+                )
+            }
         }
+        Spacer(modifier = Modifier.height(12.dp))
     } else {
         Text(
             text = currentChannelName?.let { stringResource(R.string.channel_number_name_format, displayChannelNumber, it) }.orEmpty(),
@@ -1140,7 +1161,7 @@ private fun PlayerVodInfo(
                     )
                     TvClickableSurface(
                         onClick = onTogglePlayPause,
-                        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
+                        shape = ClickableSurfaceDefaults.shape(androidx.compose.foundation.shape.CircleShape),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = Primary.copy(alpha = 0.84f),
                             focusedContainerColor = Primary
@@ -1396,10 +1417,10 @@ private fun PlayerQuickSettingsButton(
 ) {
     TvClickableSurface(
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
         colors = ClickableSurfaceDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.1f),
-            focusedContainerColor = Primary.copy(alpha = 0.9f)
+            containerColor = Color.White.copy(alpha = 0.075f),
+            focusedContainerColor = Primary.copy(alpha = 0.86f)
         ),
         modifier = modifier
     ) {
@@ -1452,7 +1473,7 @@ private fun PlayerTransportButton(
 
     TvClickableSurface(
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = Color.White.copy(alpha = 0.1f),
             focusedContainerColor = Color.White.copy(alpha = 0.3f)
@@ -1504,14 +1525,15 @@ private fun PlayerMetaPill(
     Surface(
         shape = RoundedCornerShape(999.dp),
         colors = SurfaceDefaults.colors(
-            containerColor = if (accent) Primary.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.10f)
+            containerColor = if (accent) Primary.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.08f)
         )
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.labelMedium,
-            color = Color.White,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+            color = if (accent) Primary else Color.White.copy(alpha = 0.78f),
+            fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
         )
     }
 }
@@ -1684,7 +1706,7 @@ private fun LiveTimeshiftScrubber(
                     )
                     TvClickableSurface(
                         onClick = onTogglePlayPause,
-                        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
+                        shape = ClickableSurfaceDefaults.shape(androidx.compose.foundation.shape.CircleShape),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = Primary.copy(alpha = 0.84f),
                             focusedContainerColor = Primary

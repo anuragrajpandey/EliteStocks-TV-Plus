@@ -136,7 +136,7 @@ fun PlayerNoticeBanner(
                     notice.actions.forEach { action ->
                         TvClickableSurface(
                             onClick = { onAction(action) },
-                            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+                            shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
                             colors = ClickableSurfaceDefaults.colors(
                                 containerColor = Color.White.copy(alpha = 0.12f),
                                 focusedContainerColor = focusedContainerColor
@@ -206,7 +206,7 @@ fun PlayerErrorOverlay(
                 recoveryActions.forEach { action ->
                     TvClickableSurface(
                         onClick = { onAction(action) },
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+                        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = if (action == PlayerNoticeAction.RETRY) Primary else Color.White.copy(alpha = 0.08f),
                             focusedContainerColor = if (action == PlayerNoticeAction.RETRY) PrimaryLight else Color.White.copy(alpha = 0.18f)
@@ -222,7 +222,7 @@ fun PlayerErrorOverlay(
                 onBack?.let { back ->
                     TvClickableSurface(
                         onClick = back,
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+                        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = Color.White.copy(alpha = 0.08f),
                             focusedContainerColor = Color.White.copy(alpha = 0.18f)
@@ -1362,7 +1362,7 @@ private fun TrackSelectionItem(
 ) {
     TvClickableSurface(
         onClick = { if (enabled) onClick() },
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (isSelected) Primary.copy(alpha = 0.2f) else Color.Transparent,
             focusedContainerColor = SurfaceHighlight
@@ -1465,7 +1465,7 @@ fun PlayerResumePrompt(
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 TvClickableSurface(
                     onClick = onStartOver,
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+                    shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = SurfaceElevated,
                         focusedContainerColor = SurfaceHighlight
@@ -1489,7 +1489,7 @@ fun PlayerResumePrompt(
 
                 TvClickableSurface(
                     onClick = onResume,
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+                    shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = Primary,
                         focusedContainerColor = PrimaryLight
@@ -1635,7 +1635,7 @@ fun NextEpisodeCountdownOverlay(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TvClickableSurface(
                     onClick = onPlayNow,
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+                    shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = Primary,
                         focusedContainerColor = PrimaryLight
@@ -1656,7 +1656,7 @@ fun NextEpisodeCountdownOverlay(
                 }
                 TvClickableSurface(
                     onClick = onCancel,
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+                    shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = SurfaceElevated,
                         focusedContainerColor = SurfaceHighlight

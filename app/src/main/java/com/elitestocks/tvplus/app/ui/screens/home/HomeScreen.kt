@@ -25,6 +25,7 @@ import com.elitestocks.tvplus.app.ui.components.SearchInput
 import com.elitestocks.tvplus.app.ui.components.SelectionChip
 import com.elitestocks.tvplus.app.ui.components.SelectionChipRow
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalConfiguration
@@ -149,6 +150,11 @@ fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
     multiViewViewModel: MultiViewViewModel = hiltViewModel()
 ) {
+    // Remember the tapped row's position so the player can pop out of it and return to it.
+    val openChannel: (Channel, Category?, Provider?, Long?, Long?) -> Unit = { channel, category, provider, combinedProfileId, sourceFilterProviderId ->
+        com.elitestocks.tvplus.app.navigation.LivePlayerTransition.markClick()
+        onChannelClick(channel, category, provider, combinedProfileId, sourceFilterProviderId)
+    }
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val remoteShortcutPreferences by viewModel.remoteShortcutPreferences.collectAsStateWithLifecycle()
     val providerNameById = remember(uiState.allProviders) {
@@ -294,7 +300,7 @@ fun HomeScreen(
         onShowAddQuickFilterDialogChange = { showAddQuickFilterDialog = it },
         onShowSplitManagerDialogChange = { showSplitManagerDialog = it },
         onPendingSplitPlannerChannelChange = { pendingSplitPlannerChannel = it },
-        onChannelClick = onChannelClick,
+        onChannelClick = openChannel,
         resolveProviderForChannel = resolveProviderForChannel,
         onNavigate = onNavigate,
         scope = scope
@@ -675,7 +681,7 @@ fun HomeScreen(
                                         else viewModel.addFavorite(target.channel)
                                     },
                                     onPlayChannel = {
-                                        onChannelClick(
+                                        openChannel(
                                             target.channel,
                                             uiState.selectedCategory,
                                             resolveProviderForChannel(target.channel),
@@ -1307,7 +1313,7 @@ fun HomeScreen(
                                                         if (!handedOff) {
                                                             viewModel.clearPreview()
                                                         }
-                                                        onChannelClick(
+                                                        openChannel(
                                                             channel,
                                                             uiState.selectedCategory,
                                                             resolveProviderForChannel(channel),
@@ -1318,7 +1324,7 @@ fun HomeScreen(
                                                         viewModel.previewChannel(channel)
                                                     }
                                                 } else {
-                                                    onChannelClick(
+                                                    openChannel(
                                                         channel,
                                                         uiState.selectedCategory,
                                                         resolveProviderForChannel(channel),
@@ -1338,6 +1344,11 @@ fun HomeScreen(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .focusRequester(channelFocusRequester)
+                                            .onGloballyPositioned { coordinates ->
+                                                if (lastFocusedChannelId == channel.id) {
+                                                    com.elitestocks.tvplus.app.navigation.LivePlayerTransition.updateFocusedBounds(coordinates)
+                                                }
+                                            }
                                             .onFocusChanged { focusState ->
                                                 if (focusState.isFocused) {
                                                     lastFocusedChannelId = channel.id

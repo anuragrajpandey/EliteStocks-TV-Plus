@@ -729,7 +729,7 @@ private fun CompactTimeshiftTransport(
                     TvClickableSurface(
                         onClick = { runTransportAction(transportReady, onTogglePlayPause) },
                         enabled = transportReady,
-                        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
+                        shape = ClickableSurfaceDefaults.shape(androidx.compose.foundation.shape.CircleShape),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = Primary.copy(alpha = 0.88f),
                             focusedContainerColor = Primary,

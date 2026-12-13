@@ -203,7 +203,7 @@ fun PlayerModernVodInfo(
             )
             TvClickableSurface(
                 onClick = onTogglePlayPause,
-                shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
+                shape = ClickableSurfaceDefaults.shape(androidx.compose.foundation.shape.CircleShape),
                 colors = ClickableSurfaceDefaults.colors(
                     containerColor = Primary.copy(alpha = 0.90f),
                     focusedContainerColor = Primary
@@ -230,7 +230,7 @@ fun PlayerModernVodInfo(
             if (showNextEpisodeAction) {
                 TvClickableSurface(
                     onClick = onPlayNextEpisode,
-                    shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
+                    shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.10f),
                         focusedContainerColor = Primary.copy(alpha = 0.92f)
@@ -274,7 +274,7 @@ private fun PlayerModernTransportButton(
 ) {
     TvClickableSurface(
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.10f),
             focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.28f)
@@ -293,7 +293,7 @@ private fun PlayerModernActionChip(
 ) {
     TvClickableSurface(
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.075f),
             focusedContainerColor = Primary.copy(alpha = 0.86f)

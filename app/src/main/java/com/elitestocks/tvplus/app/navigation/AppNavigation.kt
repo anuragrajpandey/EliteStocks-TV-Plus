@@ -14,6 +14,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.compose.runtime.DisposableEffect
+import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.NavType
@@ -354,6 +356,21 @@ internal fun AppTopLevelDestination.toAppRoute(): String = when (this) {
 fun AppNavigation(mainActivity: MainActivity) {
     val navController = rememberNavController()
     val currentBackStackEntry = navController.currentBackStackEntryAsState().value
+    // Leaving Live TV (to Movies, Shows, Settings, ...) must stop any channel still held by the
+    // preview/fullscreen handoff, so nothing keeps playing in the background.
+    DisposableEffect(navController) {
+        val listener = NavController.OnDestinationChangedListener { _, destination, _ ->
+            val route = destination.route.orEmpty()
+            val keepsLivePlayback = route == Routes.PLAYER ||
+                route.startsWith(Routes.LIVE_TV) ||
+                route.startsWith(Routes.EPG)
+            if (!keepsLivePlayback) {
+                mainActivity.livePreviewHandoffManager.releaseAll()
+            }
+        }
+        navController.addOnDestinationChangedListener(listener)
+        onDispose { navController.removeOnDestinationChangedListener(listener) }
+    }
     val activeProvider = mainActivity.providerRepository.getActiveProvider()
         .collectAsStateWithLifecycle(initialValue = null)
         .value
@@ -509,30 +526,71 @@ fun AppNavigation(mainActivity: MainActivity) {
         navController = navController,
         startDestination = Routes.WELCOME,
         enterTransition = {
-            androidx.compose.animation.fadeIn(
-                androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Screen, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
-            ) + androidx.compose.animation.scaleIn(
-                initialScale = 0.985f,
-                animationSpec = androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Screen, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
-            )
+            val origin = if (targetState.destination.route == Routes.PLAYER) {
+                LivePlayerTransition.originForEnter(targetState.id)
+            } else {
+                null
+            }
+            if (origin != null) {
+                // Live channel: the full-screen player pops out of the tapped row.
+                androidx.compose.animation.fadeIn(
+                    androidx.compose.animation.core.tween(220, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+                ) + androidx.compose.animation.scaleIn(
+                    initialScale = 0.2f,
+                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(origin.x, origin.y),
+                    animationSpec = androidx.compose.animation.core.tween(380, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+                )
+            } else {
+                androidx.compose.animation.fadeIn(
+                    androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Screen, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+                ) + androidx.compose.animation.scaleIn(
+                    initialScale = 0.985f,
+                    animationSpec = androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Screen, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+                )
+            }
         },
         exitTransition = {
-            androidx.compose.animation.fadeOut(
-                androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Fast, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
-            )
+            if (targetState.destination.route == Routes.PLAYER && LivePlayerTransition.isLiveLaunch(targetState.id)) {
+                // Keep the channel list visible underneath while the player grows out of it.
+                androidx.compose.animation.ExitTransition.None
+            } else {
+                androidx.compose.animation.fadeOut(
+                    androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Fast, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+                )
+            }
         },
         popEnterTransition = {
-            androidx.compose.animation.fadeIn(
-                androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Screen, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
-            ) + androidx.compose.animation.scaleIn(
-                initialScale = 1.012f,
-                animationSpec = androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Screen, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
-            )
+            if (initialState.destination.route == Routes.PLAYER && LivePlayerTransition.originForExit(initialState.id) != null) {
+                androidx.compose.animation.EnterTransition.None
+            } else {
+                androidx.compose.animation.fadeIn(
+                    androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Screen, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+                ) + androidx.compose.animation.scaleIn(
+                    initialScale = 1.012f,
+                    animationSpec = androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Screen, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+                )
+            }
         },
         popExitTransition = {
-            androidx.compose.animation.fadeOut(
-                androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Fast, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
-            )
+            val origin = if (initialState.destination.route == Routes.PLAYER) {
+                LivePlayerTransition.originForExit(initialState.id)
+            } else {
+                null
+            }
+            if (origin != null) {
+                // Closing a live channel: shrink back into the row it came from.
+                androidx.compose.animation.fadeOut(
+                    androidx.compose.animation.core.tween(280, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+                ) + androidx.compose.animation.scaleOut(
+                    targetScale = 0.2f,
+                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(origin.x, origin.y),
+                    animationSpec = androidx.compose.animation.core.tween(340, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+                )
+            } else {
+                androidx.compose.animation.fadeOut(
+                    androidx.compose.animation.core.tween(com.elitestocks.tvplus.app.ui.design.AppMotion.Fast, easing = com.elitestocks.tvplus.app.ui.design.AppMotion.Emphasized)
+                )
+            }
         }
     ) {
         composable(Routes.WELCOME) {

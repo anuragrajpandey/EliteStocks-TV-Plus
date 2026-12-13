@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.ui.unit.dp
 import com.elitestocks.tvplus.app.ui.design.AppButtonShape
+import com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape
 import com.elitestocks.tvplus.app.ui.design.AppColors
 import com.elitestocks.tvplus.app.ui.design.FocusSpec
 import androidx.compose.foundation.layout.BoxScope
@@ -93,6 +94,7 @@ fun TvButton(
     colors: ButtonColors = appButtonColors(),
     border: ButtonBorder = ButtonDefaults.border(),
     contentPadding: PaddingValues = AppButtonContentPadding,
+    videoFunction: Boolean = false,
     content: @Composable RowScope.() -> Unit,
 ) {
     Button(
@@ -106,8 +108,8 @@ fun TvButton(
         scale = scale,
         glow = glow,
         interactionSource = interactionSource,
-        // Every button in the app shares one rounded-rectangle shape.
-        shape = appButtonShape(),
+        // Every button shares one rounded-rectangle shape; play and video functions are rounder.
+        shape = if (videoFunction) ButtonDefaults.shape(shape = AppVideoButtonShape) else appButtonShape(),
         colors = colors,
         border = border,
         contentPadding = contentPadding,

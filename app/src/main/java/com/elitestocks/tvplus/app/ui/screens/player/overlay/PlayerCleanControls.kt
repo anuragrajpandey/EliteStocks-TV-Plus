@@ -259,7 +259,7 @@ fun PlayerCleanControls(
                     )
                     TvClickableSurface(
                         onClick = { onUserInteraction(); onTogglePlayPause() },
-                        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
+                        shape = ClickableSurfaceDefaults.shape(androidx.compose.foundation.shape.CircleShape),
                         colors = ClickableSurfaceDefaults.colors(
                             containerColor = Primary.copy(alpha = 0.92f),
                             focusedContainerColor = Primary
@@ -359,7 +359,7 @@ private fun CleanIconButton(
 ) {
     TvClickableSurface(
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppButtonShape),
+        shape = ClickableSurfaceDefaults.shape(com.elitestocks.tvplus.app.ui.design.AppVideoButtonShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = Glass,
             focusedContainerColor = Primary.copy(alpha = 0.96f)

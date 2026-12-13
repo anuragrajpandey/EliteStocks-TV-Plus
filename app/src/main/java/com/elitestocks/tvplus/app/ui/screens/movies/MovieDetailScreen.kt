@@ -443,9 +443,12 @@ private fun MovieDetailHeroText(
             TvButton(
                 onClick = onPlay,
                 modifier = Modifier.focusRequester(playButtonFocusRequester),
+                videoFunction = true,
                 colors = ButtonDefaults.colors(
                     containerColor = AppColors.Brand,
-                    contentColor = Color.White
+                    contentColor = AppColors.OnBrand,
+                    focusedContainerColor = AppColors.BrandStrong,
+                    focusedContentColor = AppColors.OnBrand
                 )
             ) {
                 Text(

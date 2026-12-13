@@ -535,9 +535,12 @@ private fun SeriesDetailActions(
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         TvButton(
             onClick = { onResumeClick(resumeEpisode) },
+            videoFunction = true,
             colors = ButtonDefaults.colors(
                 containerColor = AppColors.Brand,
-                contentColor = Color.White
+                contentColor = AppColors.OnBrand,
+                focusedContainerColor = AppColors.BrandStrong,
+                focusedContentColor = AppColors.OnBrand
             )
         ) {
             Text(

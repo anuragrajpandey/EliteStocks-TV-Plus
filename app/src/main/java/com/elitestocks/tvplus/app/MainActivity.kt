@@ -94,6 +94,9 @@ class MainActivity : ComponentActivity() {
     lateinit var preferencesRepository: PreferencesRepository
 
     @Inject
+    lateinit var livePreviewHandoffManager: com.elitestocks.tvplus.app.player.LivePreviewHandoffManager
+
+    @Inject
     lateinit var combinedM3uRepository: CombinedM3uRepository
 
     @Inject
